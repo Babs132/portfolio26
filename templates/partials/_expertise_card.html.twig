@@ -1,0 +1,12 @@
+<div class="col-md-4">
+    <div class="card h-100 border-0 shadow-sm p-4 rounded-4 position-relative">
+        <div class="icon-box bg-{{ color|default('primary') }} bg-opacity-10 text-{{ color|default('primary') }} rounded-3 d-inline-flex align-items-center justify-content-center mb-4" style="width: 60px; height: 60px;">
+            <i class="bi bi-{{ icon|default('code-square') }} fs-2"></i>
+        </div>
+        <h3 class="h4 fw-bold mb-3">{{ title }}</h3>
+        <p class="text-muted mb-4">{{ description }}</p>
+        <a href="{{ path('app_expertise_show', {slug: slug}) }}" class="btn btn-outline-{{ color|default('primary') }} fw-bold mt-auto stretched-link">
+            En savoir plus <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+    </div>
+</div>

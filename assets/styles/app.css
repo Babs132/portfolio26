@@ -1,3 +1,52 @@
-body {
-    background-color: skyblue;
+/* --- Animation d'agrandissement (Scale) --- */
+.animated-globe-svg {
+    animation: globeScalePulse 8s ease-in-out infinite;
+    transform-origin: center center;
 }
+
+/* --- Animation de changement de couleur de remplissage (Fill) --- */
+.animated-globe-svg .globe-path {
+    animation: globeColorCycle 8s ease-in-out infinite;
+}
+
+/* --- Keyframes pour l'effet d'agrandissement et l'ombre néon --- */
+@keyframes globeScalePulse {
+    0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(0, 230, 118, 0.4));
+    }
+    50% {
+        transform: scale(1.12); /* S'agrandit de 12% */
+        filter: drop-shadow(0 0 25px rgba(255, 23, 68, 0.6));
+    }
+}
+
+/* --- Keyframes pour le changement progressif des couleurs --- */
+@keyframes globeColorCycle {
+    0% {
+        fill: #00e676; /* Vert néon */
+    }
+    25% {
+        fill: #ff1744; /* Rouge éclatant */
+    }
+    50% {
+        fill: #ff9100; /* Orange vibrant */
+    }
+    75% {
+        fill: #ffffff; /* Blanc pur */
+    }
+    100% {
+        fill: #00e676; /* Retour au vert néon */
+    }
+}
+
+/* --- Style du SVG pour le tracé au défilement et les mouvements organiques (.shape) --- */
+.shape {
+    fill: none;
+    stroke: #00e676;
+    stroke-width: 1.2px;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: stroke 0.5s ease;
+}
+

@@ -1,0 +1,71 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Mon Expertise - BalamaNianthio{% endblock %}
+
+{% block body %}
+<div class="container py-5 text-white">
+    <div class="text-center mb-5">
+        <span class="text-success fw-bold text-uppercase tracking-wider">Compétences &amp; Domaines</span>
+        <h1 class="display-4 fw-bold mt-2">Mon Expertise Technique</h1>
+        <p class="fs-5 text-white-50 mx-auto" style="max-width: 700px;">
+            Découvrez en détail mes domaines de compétences en développement Web Full-Stack et UI/UX Design.
+        </p>
+    </div>
+
+    <div class="row g-4">
+        <!-- Back-End -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow rounded-4 p-4 bg-light text-dark">
+                <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-3 d-inline-flex align-items-center justify-content-center mb-4" style="width: 60px; height: 60px;">
+                    <i class="bi bi-code-square fs-2"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-3">Développement Back-End</h3>
+                <p class="text-muted">
+                    Conception d'applications web robustes et sécurisées avec <strong>Symfony</strong>, PHP, Doctrine ORM et architectures RESTful.
+                </p>
+                <ul class="list-unstyled text-muted mt-3">
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Symfony 7 &amp; PHP 8</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Doctrine ORM &amp; MySQL</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>API REST &amp; Authentification</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- UI/UX & Front-End -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow rounded-4 p-4 bg-light text-dark">
+                <div class="icon-box bg-success bg-opacity-10 text-success rounded-3 d-inline-flex align-items-center justify-content-center mb-4" style="width: 60px; height: 60px;">
+                    <i class="bi bi-palette fs-2"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-3">UI/UX &amp; Front-End</h3>
+                <p class="text-muted">
+                    Intégration d'interfaces élégantes, réactives et accessibles avec JavaScript, Twig, Bootstrap et Tailwind CSS.
+                </p>
+                <ul class="list-unstyled text-muted mt-3">
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Twig, JavaScript &amp; Next.js</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Bootstrap 5 &amp; Tailwind CSS</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Prototypage Figma &amp; UI/UX</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- WordPress & CMS -->
+        <div class="col-md-4">
+            <div class="card h-100 border-0 shadow rounded-4 p-4 bg-light text-dark">
+                <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-3 d-inline-flex align-items-center justify-content-center mb-4" style="width: 60px; height: 60px;">
+                    <i class="bi bi-wordpress fs-2"></i>
+                </div>
+                <h3 class="h4 fw-bold mb-3">WordPress &amp; CMS</h3>
+                <p class="text-muted">
+                    Développement de thèmes sur-mesure, extensions PHP personnalisées (ACF, CPT UI) et optimisation e-commerce.
+                </p>
+                <ul class="list-unstyled text-muted mt-3">
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>Thèmes sur-mesure &amp; Elementor</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>ACF &amp; Custom Post Types</li>
+                    <li><i class="bi bi-check-circle-fill text-success me-2"></i>WooCommerce &amp; Intégration</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

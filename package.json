@@ -1,0 +1,6 @@
+{
+  "dependencies": {
+    "animejs": "^4.5.0",
+    "bootstrap": "^6.0.0-alpha.1"
+  }
+}

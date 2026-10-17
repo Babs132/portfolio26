@@ -1,0 +1,50 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ expertise.title }} - BalamaNianthio{% endblock %}
+
+{% block body %}
+<div class="container py-5 text-white">
+    <!-- Fil d'Ariane (Breadcrumb) -->
+    <nav aria-label="breadcrumb" class="mb-4">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a href="{{ path('app_home') }}" class="text-success text-decoration-none">Accueil</a></li>
+            <li class="breadcrumb-item"><a href="{{ path('app_expertise') }}" class="text-success text-decoration-none">Expertises</a></li>
+            <li class="breadcrumb-item active text-white-50" aria-current="page">{{ expertise.title }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5 align-items-center mb-5">
+        <div class="col-lg-6">
+            <span class="badge bg-success bg-opacity-20 text-success border border-success border-opacity-25 px-3 py-2 rounded-pill mb-3">
+                {{ expertise.category }}
+            </span>
+            <h1 class="display-4 fw-bold mb-4">{{ expertise.title }}</h1>
+            <p class="fs-5 text-white-50 lh-base mb-4">{{ expertise.description }}</p>
+
+            <div class="mb-4">
+                <h5 class="fw-bold mb-3 text-success">Compétences &amp; Outils associés :</h5>
+                <div class="d-flex flex-wrap gap-2">
+                    {% for skill in expertise.skills %}
+                        <span class="badge bg-light text-dark fs-6 py-2 px-3 rounded-3 shadow-sm">{{ skill }}</span>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <div class="d-flex gap-3 mt-4">
+                <a href="{{ path('app_contact') }}" class="btn btn-success btn-lg px-4 py-3 fw-bold rounded-3 shadow">
+                    <i class="bi bi-envelope me-2"></i>Discuter d'un projet
+                </a>
+                <a href="{{ path('app_home') }}" class="btn btn-outline-light btn-lg px-4 py-3 rounded-3">
+                    <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
+                </a>
+            </div>
+        </div>
+
+        <div class="col-lg-6">
+            <div class="rounded-4 overflow-hidden shadow-lg border border-secondary border-opacity-25">
+                <img src="{{ expertise.image }}" alt="{{ expertise.title }}" class="img-fluid w-100" style="min-height: 380px; object-fit: cover;">
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
