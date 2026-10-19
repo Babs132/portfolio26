@@ -1,0 +1,46 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détail de l'expertise - BalamaNianthio{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="mb-4">
+                <a href="{{ path('app_expertise') }}" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+                    <i class="bi bi-arrow-left me-1"></i> Retour aux expertises
+                </a>
+            </div>
+
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white">
+                <div class="d-flex align-items-center mb-4">
+                    <div class="rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 65px; height: 65px; background-color: rgba(0, 43, 167, 0.1);">
+                        <i class="bi bi-code-slash fs-2" style="color: #002ba7;"></i>
+                    </div>
+                    <div>
+                        <span class="text-uppercase small fw-bold tracking-wider" style="color: #00c853;">Expertise Technique</span>
+                        <h1 class="h2 fw-bold text-dark mb-0 text-capitalize">{{ slug|replace({'-': ' '}) }}</h1>
+                    </div>
+                </div>
+
+                <hr class="text-muted opacity-25 my-4">
+
+                <div class="content text-secondary lh-lg mb-5">
+                    <p class="fs-5">
+                        Vous consultez actuellement la page détaillée dédiée à l'expertise : <strong class="text-dark text-capitalize">{{ slug|replace({'-': ' '}) }}</strong>.
+                    </p>
+                    <p>
+                        Cette section présente la mise en œuvre pratique, les technologies associées ainsi que les méthodologies appliquées dans le cadre de mes réalisations professionnelles et académiques.
+                    </p>
+                </div>
+
+                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
+                    <a href="{{ path('app_contact') }}" class="btn fw-bold text-dark px-4 py-2 rounded-3 shadow-sm" style="background-color: #00c853 !important;">
+                        <i class="bi bi-chat-dots-fill me-2"></i> Discuter de ce projet
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

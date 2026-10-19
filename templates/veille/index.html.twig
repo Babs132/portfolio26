@@ -1,20 +1,58 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Hello VeilleController!{% endblock %}
+{% block title %}Veille Technologique - BalamaNianthio{% endblock %}
 
 {% block body %}
-<style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
-</style>
+<div class="container py-5">
+    <!-- En-tête de la page -->
+    <div class="row justify-content-center text-center mb-5">
+        <div class="col-lg-8">
+            <span class="badge bg-success bg-opacity-10 text-success fw-bold text-uppercase px-3 py-2 rounded-pill mb-3 tracking-wider">
+                Veille Technologique
+            </span>
+            <h1 class="display-4 fw-bold text-dark mt-2">Mes articles & découvertes</h1>
+            <p class="fs-5 text-dark-50 mx-auto" style="max-width: 650px;">
+                Suivi des tendances, des nouveautés framework et des innovations techniques qui animent mon parcours.
+            </p>
+        </div>
+    </div>
 
-<div class="example-wrapper">
-    <h1>Hello {{ controller_name }}! ✅</h1>
+    <!-- Liste des veilles -->
+    <div class="row g-4">
+        {% for veille in veilles %}
+            <div class="col-md-6 col-lg-4">
+                <div class="card border-0 shadow-lg rounded-4 h-100 bg-white p-4 d-flex flex-column">
+                    <div class="card-body p-0 d-flex flex-column h-100">
+                        
+                        <!-- Titre -->
+                        <h3 class="h5 fw-bold text-dark mb-2">{{ veille.title }}</h3>
+                        
+                        <!-- Extrait du contenu -->
+                        <div class="text-muted small mb-4 flex-grow-1">
+                            {{ veille.content|striptags|slice(0, 120) }}...
+                        </div>
+                        
+                        <!-- Pied de carte (Date et Lien Source) -->
+                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                            <span class="text-muted small">
+                                <i class="bi bi-calendar3 me-1"></i> {{ veille.createdAt ? veille.createdAt|date('d/m/Y') : '' }}
+                            </span>
+                            
+                            {% if veille.sourceUrl %}
+                                <a href="{{ veille.sourceUrl }}" target="_blank" class="btn btn-sm fw-bold text-dark px-3 py-1 rounded-3 shadow-sm transition-all" style="background-color: #00c853;">
+                                    Source <i class="bi bi-box-arrow-up-right ms-1"></i>
+                                </a>
+                            {% endif %}
+                        </div>
 
-    This friendly message is coming from:
-    <ul>
-        <li>Your controller at <code>/Users/balama/Documents/symfodocs/portfolio26/src/Controller/VeilleController.php</code></li>
-        <li>Your template at <code>/Users/balama/Documents/symfodocs/portfolio26/templates/veille/index.html.twig</code></li>
-    </ul>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="col-12 text-center py-5">
+                <div class="text-white-50 fs-5">Aucun article de veille pour le moment.</div>
+            </div>
+        {% endfor %}
+    </div>
 </div>
 {% endblock %}

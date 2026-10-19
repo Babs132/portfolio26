@@ -1,0 +1,150 @@
+{{ form_start(form, {'attr': {'class': 'needs-validation', 'novalidate': 'novalidate'}}) }}
+
+<div class="card border-0 shadow-lg rounded-4 overflow-hidden mb-4">
+    <!-- En-tête de la carte -->
+    <div class="card-header border-0 pt-4 px-4 pb-3" style="background: linear-gradient(135deg, #002ba7 0%, #001f78 100%);">
+        <div class="d-flex align-items-center">
+            <div class="rounded-3 bg-white bg-opacity-10 p-2 me-3 d-flex align-items-center justify-content-center" style="width: 45px; height: 45px;">
+                <i class="bi bi-pencil-square fs-4 text-white"></i>
+            </div>
+            <div>
+                <h5 class="fw-bold mb-0 text-white">Informations du Projet</h5>
+                <p class="text-white-50 small mb-0">Remplissez les détails du projet pour l'afficher sur votre portfolio.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Corps du formulaire -->
+    <div class="card-body p-4 bg-white">
+        
+        {# Affichage des erreurs globales s'il y en a #}
+        {% if form.vars.errors|length > 0 %}
+            <div class="alert alert-danger rounded-3 shadow-sm border-0 mb-4">
+                <i class="bi bi-exclamation-triangle-fill me-2"></i>
+                Veuillez corriger les erreurs indiquées ci-dessous.
+                {{ form_errors(form) }}
+            </div>
+        {% endif %}
+
+        <!-- Champ Titre -->
+        <div class="mb-4">
+            {{ form_label(form.title, 'Titre du projet', {'label_attr': {'class': 'form-label fw-bold text-dark small text-uppercase tracking-wider'}}) }}
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted">
+                    <i class="bi bi-type"></i>
+                </span>
+                {{ form_widget(form.title, {
+                    'attr': {
+                        'class': 'form-control form-control-lg bg-light border-start-0 rounded-end-3 shadow-none custom-field' ~ (form.title.vars.errors|length > 0 ? ' is-invalid' : ''),
+                        'placeholder': 'Ex: Plateforme E-learning'
+                    }
+                }) }}
+            </div>
+            {% if form.title.vars.errors|length > 0 %}
+                <div class="invalid-feedback d-block mt-1">
+                    <i class="bi bi-x-circle me-1"></i>{{ form_errors(form.title) }}
+                </div>
+            {% endif %}
+        </div>
+
+        <!-- Champ Description -->
+        <div class="mb-4">
+            {{ form_label(form.description, 'Description', {'label_attr': {'class': 'form-label fw-bold text-dark small text-uppercase tracking-wider'}}) }}
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted align-items-start pt-2">
+                    <i class="bi bi-text-paragraph"></i>
+                </span>
+                {{ form_widget(form.description, {
+                    'attr': {
+                        'class': 'form-control bg-light border-start-0 rounded-end-3 shadow-none custom-field' ~ (form.description.vars.errors|length > 0 ? ' is-invalid' : ''),
+                        'rows': '5',
+                        'placeholder': 'Description détaillée du projet...'
+                    }
+                }) }}
+            </div>
+            {% if form.description.vars.errors|length > 0 %}
+                <div class="invalid-feedback d-block mt-1">
+                    <i class="bi bi-x-circle me-1"></i>{{ form_errors(form.description) }}
+                </div>
+            {% endif %}
+        </div>
+
+        <div class="row g-4 mb-4">
+            <!-- Champ Technologies -->
+            <div class="col-md-6">
+                {{ form_label(form.technologies, 'Technologies utilisées', {'label_attr': {'class': 'form-label fw-bold text-dark small text-uppercase tracking-wider'}}) }}
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted">
+                        <i class="bi bi-code-slash"></i>
+                    </span>
+                    {{ form_widget(form.technologies, {
+                        'attr': {
+                            'class': 'form-control bg-light border-start-0 rounded-end-3 shadow-none custom-field' ~ (form.technologies.vars.errors|length > 0 ? ' is-invalid' : ''),
+                            'placeholder': 'Ex: Symfony 7, Bootstrap 5, MySQL'
+                        }
+                    }) }}
+                </div>
+                {% if form.technologies.vars.errors|length > 0 %}
+                    <div class="invalid-feedback d-block mt-1">
+                        <i class="bi bi-x-circle me-1"></i>{{ form_errors(form.technologies) }}
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Champ URL -->
+            <div class="col-md-6">
+                {{ form_label(form.projectUrl, 'URL du projet (Lien)', {'label_attr': {'class': 'form-label fw-bold text-dark small text-uppercase tracking-wider'}}) }}
+                <div class="input-group">
+                    <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted">
+                        <i class="bi bi-link-45deg"></i>
+                    </span>
+                    {{ form_widget(form.projectUrl, {
+                        'attr': {
+                            'class': 'form-control bg-light border-start-0 rounded-end-3 shadow-none custom-field' ~ (form.projectUrl.vars.errors|length > 0 ? ' is-invalid' : ''),
+                            'placeholder': 'https://exemple.com'
+                        }
+                    }) }}
+                </div>
+                {% if form.projectUrl.vars.errors|length > 0 %}
+                    <div class="invalid-feedback d-block mt-1">
+                        <i class="bi bi-x-circle me-1"></i>{{ form_errors(form.projectUrl) }}
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Champ Image -->
+        <div class="mb-3">
+            {{ form_label(form.image, 'Image du projet', {'label_attr': {'class': 'form-label fw-bold text-dark small text-uppercase tracking-wider'}}) }}
+            <div class="input-group">
+                <span class="input-group-text bg-light border-end-0 rounded-start-3 text-muted">
+                    <i class="bi bi-image"></i>
+                </span>
+                {{ form_widget(form.image, {
+                    'attr': {
+                        'class': 'form-control bg-light border-start-0 rounded-end-3 shadow-none custom-field' ~ (form.image.vars.errors|length > 0 ? ' is-invalid' : ''),
+                        'placeholder': 'URL ou nom du fichier image'
+                    }
+                }) }}
+            </div>
+            {% if form.image.vars.errors|length > 0 %}
+                <div class="invalid-feedback d-block mt-1">
+                    <i class="bi bi-x-circle me-1"></i>{{ form_errors(form.image) }}
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Pied de carte avec actions -->
+    <div class="card-footer bg-light border-0 px-4 py-3 d-flex align-items-center justify-content-between">
+        <a href="{{ path('admin_project_index') }}" class="btn btn-outline-secondary px-4 py-2 rounded-3 fw-semibold transition-all">
+            <i class="bi bi-arrow-left me-1"></i> Annuler
+        </a>
+        <button type="submit" class="btn btn-emerald px-4 py-2 rounded-3 fw-bold text-white shadow-sm transition-all">
+            <i class="bi bi-check-lg me-1"></i> {{ button_label|default('Enregistrer') }}
+        </button>
+    </div>
+</div>
+
+{{ form_end(form) }}

@@ -50,3 +50,223 @@
     transition: stroke 0.5s ease;
 }
 
+/* --- Style Moderne pour EasyAdmin --- */
+
+:root {
+    --primary-color: #002ba7;
+    --accent-green: #00c853;
+}
+
+/* Arrière-plan général plus propre */
+body {
+    background-color: #f8f9fa !important;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* Conteneurs et formulaires en mode "Card" moderne */
+.content-panel, .form-widget, form .content-panel {
+    background: #ffffff !important;
+    border: none !important;
+    border-radius: 1rem !important;
+    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .03) !important;
+    padding: 2rem !important;
+}
+
+/* Champs de formulaires modernes (Inputs, Textarea, Select) */
+.form-control, .form-select {
+    border: 1px solid #dee2e6 !important;
+    border-radius: 0.5rem !important;
+    padding: 0.75rem 1rem !important;
+    box-shadow: none !important;
+    transition: all 0.2s ease-in-out;
+}
+
+.form-control:focus, .form-select:focus {
+    border-color: var(--primary-color) !important;
+    box-shadow: 0 0 0 0.25rem rgba(0, 43, 167, 0.15) !important;
+}
+
+/* Boutons principaux et d'action */
+.btn-primary, .action-saveAndReturn, .action-saveAndAddAnother {
+    background-color: var(--accent-green) !important;
+    border-color: var(--accent-green) !important;
+    color: #111 !important;
+    font-weight: 600 !important;
+    border-radius: 0.5rem !important;
+    padding: 0.6rem 1.2rem !important;
+    box-shadow: 0 4px 6px rgba(0, 200, 83, 0.2);
+}
+
+.btn-primary:hover, .action-saveAndReturn:hover {
+    background-color: #00b048 !important;
+    border-color: #00b048 !important;
+    color: #000 !important;
+}
+
+/* Boutons secondaires */
+.btn-secondary, .btn-light {
+    border-radius: 0.5rem !important;
+    padding: 0.6rem 1.2rem !important;
+}
+
+/* Sidebar / Menu latéral */
+.sidebar {
+    background-color: #ffffff !important;
+    border-right: 1px solid #edf2f7;
+}
+
+.sidebar .menuItem.active > a {
+    background-color: rgba(0, 43, 167, 0.08) !important;
+    color: var(--primary-color) !important;
+    font-weight: bold;
+    border-radius: 0.5rem;
+}
+
+/* Bouton d'action principal Vert Émeraude */
+.btn-emerald {
+    background-color: #00c853;
+    border-color: #00c853;
+}
+.btn-emerald:hover {
+    background-color: #00a843;
+    border-color: #00a843;
+    transform: translateY(-1px);
+}
+
+/* Espacement des labels */
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+/* Focus et interactions sur les inputs */
+.input-group:focus-within .input-group-text {
+    border-color: #002ba7;
+    background-color: #f0f4ff !important;
+    color: #002ba7 !important;
+}
+
+.input-group:focus-within .form-control {
+    border-color: #002ba7;
+    background-color: #ffffff !important;
+}
+
+.custom-field {
+    transition: all 0.2s ease-in-out;
+}
+
+.transition-all {
+    transition: all 0.2s ease-in-out;
+}
+
+.transition-all:hover {
+    transform: translateY(-1px);
+}
+
+/* ==========================================================================
+   Thème Personnalisé EasyAdmin - BalamaNianthio
+   ========================================================================== */
+
+:root {
+    --ea-primary-color: #002ba7;
+    --ea-emerald-color: #00c853;
+    --ea-emerald-hover: #00a843;
+}
+
+/* --- Boutons d'Action (Créer / Enregistrer) --- */
+.btn-primary,
+button[type="submit"].action-saveAndReturn {
+    background-color: var(--ea-emerald-color) !important;
+    border-color: var(--ea-emerald-color) !important;
+    color: #ffffff !important;
+    font-weight: 600 !important;
+    border-radius: 8px !important;
+    transition: all 0.2s ease-in-out !important;
+    box-shadow: 0 2px 6px rgba(0, 200, 83, 0.25) !important;
+}
+
+.btn-primary:hover,
+button[type="submit"].action-saveAndReturn:hover {
+    background-color: var(--ea-emerald-hover) !important;
+    border-color: var(--ea-emerald-hover) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(0, 200, 83, 0.35) !important;
+}
+
+/* Boutons secondaires (Create and add another / Annuler) */
+.btn-secondary,
+.action-saveAndAddAnother {
+    border-radius: 8px !important;
+    font-weight: 500 !important;
+    border-color: #e0e6ed !important;
+}
+
+/* --- Barre de Navigation Latérale (Sidebar) --- */
+.sidebar {
+    background-color: #0b1120 !important;
+}
+
+.sidebar .menu-item.active a {
+    background-color: rgba(0, 200, 83, 0.15) !important;
+    color: var(--ea-emerald-color) !important;
+    border-left: 4px solid var(--ea-emerald-color) !important;
+    font-weight: 600 !important;
+}
+
+.sidebar .menu-item a:hover {
+    background-color: rgba(255, 255, 255, 0.05) !important;
+}
+
+/* --- Formulaires & Champs de Saisie --- */
+.form-control, 
+.form-select, 
+.ck-editor__editable {
+    border-radius: 8px !important;
+    border: 1px solid #dce2e9 !important;
+    padding: 0.6rem 0.85rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+}
+
+.form-control:focus, 
+.form-select:focus,
+.ck-editor__editable:focus {
+    border-color: var(--ea-primary-color) !important;
+    box-shadow: 0 0 0 0.25rem rgba(0, 43, 167, 0.15) !important;
+}
+
+/* Champ verrouillé (Slug) */
+.form-control[readonly], 
+.form-control[disabled] {
+    background-color: #f1f5f9 !important;
+    color: #64748b !important;
+}
+
+/* Labels de formulaires */
+.form-label {
+    font-weight: 600 !important;
+    color: #1e293b !important;
+    font-size: 0.875rem !important;
+    margin-bottom: 0.4rem !important;
+}
+
+/* --- Éditeur de Texte Enrichi (TextEditor / Trix / CKEditor) --- */
+.ck-toolbar, .trix-button-row {
+    border-radius: 8px 8px 0 0 !important;
+    border-color: #dce2e9 !important;
+    background-color: #f8fafc !important;
+}
+
+/* --- Cartes & Conteneurs de Contenu --- */
+.content-panel {
+    background: #ffffff !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
+    border: 1px solid #f0f3f6 !important;
+    padding: 1.75rem !important;
+}
+
+/* Titres de page (ex: Créer un Article de Veille) */
+.content-header-title h1 {
+    color: #0b1120 !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.02em !important;
+}

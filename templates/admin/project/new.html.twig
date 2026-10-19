@@ -1,0 +1,17 @@
+{% extends 'admin/base.html.twig' %}
+
+{% block title %}Nouveau Projet - Administration{% endblock %}
+
+{% block body %}
+<div class="container-fluid py-4 px-4">
+    <div class="mb-4">
+        <span class="badge bg-success bg-opacity-10 text-success fw-bold text-uppercase px-3 py-2 rounded-pill mb-2">
+            Création
+        </span>
+        <h1 class="h3 fw-bold mb-1" style="color: #002ba7;">Créer un nouveau projet</h1>
+        <p class="text-muted mb-0">Ajoutez un projet à votre portfolio.</p>
+    </div>
+
+    {{ include('admin/project/_form.html.twig', {'button_label': 'Créer le projet'}) }}
+</div>
+{% endblock %}
