@@ -1,6 +1,7 @@
 <?php
 namespace App\Controller\Admin;
 
+use App\Entity\ContactMessage;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
@@ -54,6 +55,12 @@ class DashboardController extends AbstractDashboardController
         yield MenuItem::linkToUrl('Expertises', 'fas fa-tools', 
             $this->container->get('EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator')
                 ->setController(ExpertiseCrudController::class)
+                ->generateUrl()
+        );
+
+        yield MenuItem::linkToUrl('Messages de contact', 'fas fa-envelope', 
+            $this->container->get('EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator')
+                ->setController(ContactMessageCrudController::class)
                 ->generateUrl()
         );
 

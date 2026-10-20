@@ -19,7 +19,16 @@
                 <span class="badge bg-success fs-6 p-2">{{ project.technologies }}</span>
             </div>
 
-            <p class="fs-5 text-white-50 lh-base mb-4">{{ project.description }}</p>
+            <!-- Affichage de l'image / capture du projet -->
+            {% if project.image %}
+                <div class="mb-4 rounded-4 overflow-hidden shadow-sm border">
+                    <img src="{{ asset('images/' ~ project.image) }}" class="img-fluid w-100 object-fit-cover" alt="{{ project.title }}">
+                </div>
+            {% endif %}
+
+            <div class="fs-5 text-dark lh-base mb-4">
+                {{ project.description|raw }}
+            </div>
 
             {% if project.projectUrl %}
                 <a href="{{ project.projectUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg px-4 py-3 fw-bold shadow">

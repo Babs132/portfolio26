@@ -2,6 +2,7 @@
 
 namespace App\Form;
 
+use App\Entity\ContactMessage;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\EmailType;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
@@ -37,6 +38,16 @@ class ContactType extends AbstractType
                     new Email(message: 'L\'email "{{ value }}" n\'est pas valide.')
                 ]
             ])
+            ->add('subject', TextType::class, [
+                'label' => 'Sujet',
+                'attr' => [
+                    'class' => 'form-control rounded-3 py-3',
+                    'placeholder' => 'Objet de votre message'
+                ],
+                'constraints' => [
+                    new NotBlank(message: 'Veuillez entrer un sujet.')
+                ]
+            ])
             ->add('message', TextareaType::class, [
                 'label' => 'Votre Message',
                 'attr' => [
@@ -52,6 +63,8 @@ class ContactType extends AbstractType
 
     public function configureOptions(OptionsResolver $resolver): void
     {
-        $resolver->setDefaults([]);
+        $resolver->setDefaults([
+            'data_class' => ContactMessage::class,
+        ]);
     }
 }

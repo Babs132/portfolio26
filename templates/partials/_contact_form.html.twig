@@ -14,9 +14,16 @@
             <div class="mb-3">
                 {{ form_row(form.email) }}
             </div>
+            
+            {# Ajout ergonomique du Sujet ici #}
+            <div class="mb-3">
+                {{ form_row(form.subject) }}
+            </div>
+
             <div class="mb-4">
                 {{ form_row(form.message) }}
             </div>
+            
             <button type="submit" class="btn btn-success btn-lg w-100 py-3 fw-bold rounded-3 shadow">
                 <i class="bi bi-send-fill me-2"></i>Envoyer le message
             </button>

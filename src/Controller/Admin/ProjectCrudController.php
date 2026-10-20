@@ -8,6 +8,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\UrlField;
@@ -45,8 +46,15 @@ class ProjectCrudController extends AbstractCrudController
         return [
             IdField::new('id')->hideOnForm(),
             TextField::new('title', 'Titre du projet'),
+            TextField::new('technologies', 'Technologies (ex: Symfony, React, Bootstrap)'),
             TextEditorField::new('description', 'Description')->hideOnIndex(),
             UrlField::new('projectUrl', 'Lien du projet')->hideOnIndex(),
+            
+            ImageField::new('image', 'Capture / Image du projet')
+                ->setBasePath('images/')
+                ->setUploadDir('public/images/')
+                ->setUploadedFileNamePattern('[slug]-[timestamp].[extension]')
+                ->setRequired(false),
         ];
     }
 }
