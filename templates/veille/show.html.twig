@@ -1,0 +1,55 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ veille.title }} - Veille Technologique{% endblock %}
+
+{% block body %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-9">
+            
+            <!-- Bouton Retour -->
+            <a href="{{ path('app_veille') }}" class="btn btn-outline-secondary btn-sm rounded-pill mb-4">
+                <i class="bi bi-arrow-left me-1"></i> Retour aux articles
+            </a>
+
+            <!-- En-tête de l'article -->
+            <div class="mb-4">
+                <span class="badge bg-success bg-opacity-10 text-success fw-bold text-uppercase px-3 py-2 rounded-pill mb-3">
+                    Veille Technologique
+                </span>
+                <h1 class="display-5 fw-bold text-dark mt-2 mb-3">{{ veille.title }}</h1>
+                
+                <div class="d-flex align-items-center text-muted small border-bottom pb-3">
+                    <span class="me-4">
+                        <i class="bi bi-calendar3 me-1"></i> {{ veille.createdAt ? veille.createdAt|date('d/m/Y à H:i') : '' }}
+                    </span>
+                    {% if veille.sourceUrl %}
+                        <a href="{{ veille.sourceUrl }}" target="_blank" rel="noopener noreferrer" class="text-success fw-bold text-decoration-none">
+                            Source externe <i class="bi bi-box-arrow-up-right ms-1"></i>
+                        </a>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Contenu complet de l'article -->
+            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white mb-5">
+                <div class="article-content fs-5 text-secondary">
+                    {{ veille.content|raw }}
+                </div>
+            </div>
+
+            <!-- Lien vers la source externe (si disponible) -->
+            {% if veille.sourceUrl %}
+                <div class="p-4 rounded-4 bg-light text-center">
+                    <h2 class="h5 fw-bold mb-2">Consulter la ressource d'origine</h2>
+                    <p class="text-muted small mb-3">Retrouvez l'intégralité de la documentation ou du lien original.</p>
+                    <a href="{{ veille.sourceUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success fw-bold px-4 py-2 rounded-3 shadow-sm">
+                        Ouvrir le lien source <i class="bi bi-box-arrow-up-right ms-1"></i>
+                    </a>
+                </div>
+            {% endif %}
+
+        </div>
+    </div>
+</div>
+{% endblock %}

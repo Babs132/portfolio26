@@ -3,14 +3,13 @@
 {% block title %}Accueil - BalamaNianthio | Développeur Web & UI/UX Designer{% endblock %}
 
 {% block body %}
- <!-- Hero Section avec SVG en Arrière-Plan Clair -->
+    <!-- Hero Section avec SVG en Arrière-Plan -->
     <header class="hero text-white py-5 position-relative overflow-hidden" style="background-color: #002ba7 !important; min-height: 85vh; display: flex; align-items: center;">
         
-       <!-- Animation SVG en Arrière-Plan (Taille réduite, Opacité à 0.45, pointer-events: none) -->
-        <div class="position-absolute w-100 h-100 d-flex justify-content-center align-items-center opacity-45" style="top: 0; left: 0; z-index: 0; pointer-events: none;">
-            <div class="svg-rotate-wrapper">
-                <!-- Taille réduite de 700px à 400px -->
-                <svg xmlns="http://www.w3.org/2000/svg" id="interactive-globe" class="animated-hero-svg img-fluid text-success" width="1em" height="1em" viewBox="0 0 24 24" style="width: 400px; height: 400px; max-width: none; overflow: visible;">
+        <!-- Animation SVG -->
+        <div class="position-absolute h-100 d-none d-lg-flex justify-content-end align-items-center opacity-45" style="top: 0; right: 3%; width: 35%; max-width: 380px; z-index: 0; pointer-events: none;">
+            <div class="svg-rotate-wrapper d-flex justify-content-end align-items-center w-100">
+                <svg xmlns="http://www.w3.org/2000/svg" id="interactive-globe" class="animated-hero-svg img-fluid text-success" width="1em" height="1em" viewBox="0 0 24 24" style="width: 320px; height: 320px; max-width: 100%; overflow: visible;">
                     <path d="M0 0h24v24H0z" fill="none" />
                     <path class="shape" fill="currentColor" d="M12.118 5.466a2.3 2.3 0 0 0-.623.08c-.278.067-.702.332-.953.583c-.41.423-.49.609-.662 1.469c-.08.423.41 1.43.847 1.734c.45.317 1.085.502 2.065.608c1.429.16 1.84.636 1.84 2.197c0 1.377-.385 1.747-1.96 1.906c-1.707.172-2.58.834-2.765 2.117c-.106.781.41 1.76 1.125 2.091c1.627.768 3.15-.198 3.467-2.196c.211-1.284.622-1.642 1.998-1.747c1.588-.133 2.409-.675 2.713-1.787c.278-1.02-.304-2.157-1.297-2.554c-.264-.106-.873-.238-1.35-.291c-1.495-.16-1.879-.424-2.038-1.39-.225-1.337-.317-1.562-.794-2.09a2.17 2.17 0 0 0-1.613-.73m-4.785 4.36a2.2 2.2 0 0 0-.497.048c-1.469.318-2.17 2.051-1.35 3.295c1.178 1.774 3.944.953 3.97-1.177c.012-1.193-.98-2.143-2.123-2.166M2.089 14.19a2.2 2.2 0 0 0-.427.052c-2.158.476-2.237 3.626-.106 4.182c.53.145.582.145 1.111.013c1.191-.318 1.866-1.456 1.549-2.607c-.278-1.02-1.144-1.664-2.127-1.64m19.824.008c-.233.002-.477.058-.784.162c-1.39.477-1.866 2.092-.98 3.336c.557.794 1.96 1.058 2.82.516c1.416-.874 1.363-3.057-.093-3.746c-.38-.186-.663-.271-.963-.268" />
                 </svg>
@@ -18,71 +17,69 @@
         </div>
 
         <!-- Contenu Premier Plan -->
-        <div class="container py-5 my-lg-3 position-relative" style="z-index: 2;">
-            <div class="row align-items-center">
-                <div class="col-lg-10 col-xl-9 mx-auto text-center text-lg-start">
-                    <span class="draggable-badge badge bg-success bg-opacity-20 text-success-light px-4 py-3 rounded-pill fs-5 mb-3 border border-success border-opacity-25" style="cursor: grab; display: inline-block; touch-action: none;">
-                        <i class="bi bi-code-slash me-1"></i> Full-Stack &amp; UI/UX
-                    </span>
-
-                    <h2 class="display-5 fw-bold text-success mb-2" style="font-size: 2.5rem;">
-                        BalamaNianthio
-                    </h2>
-
-                    <h1 class="display-1 fw-bold text-white mb-3 lh-sm" style="font-size: clamp(2.5rem, 5vw, 4.5rem);">
+        <div class="container-fluid px-4 px-md-5 py-5 position-relative" style="z-index: 2;">
+            <div class="row">
+                <div class="col-lg-8 text-start">
+                    <h1 class="fw-bold text-white mb-4 lh-sm" style="font-size: clamp(3rem, 6vw, 5.5rem) !important; font-weight: 800 !important;">
                         Développement Web &amp; UI/UX Design
                     </h1>
 
-                    <p class="fs-3 text-white-50 mb-4 lh-base" style="max-width: 720px; font-size: 1.35rem !important;">
+                    <p class="text-white-50 mb-0 lh-base" style="max-width: 780px; font-size: clamp(1.3rem, 2.5vw, 1.8rem) !important;">
                         Conception d'<strong class="text-white">interfaces modernes</strong> &amp; d'<strong class="text-white">architectures sur-mesure</strong> (Symfony, PHP, JavaScript).
                     </p>
-
-                    <div class="d-flex flex-wrap gap-3 justify-content-center justify-content-lg-start">
-                        <a href="#projets" class="btn btn-success btn-lg px-4 py-3 fw-bold rounded-3 shadow">
-                            <i class="bi bi-briefcase me-2"></i>Découvrir mes projets
-                        </a>
-                        <a href="{{ path('app_contact') }}" class="btn btn-outline-light btn-lg px-4 py-3 fw-bold rounded-3">
-                            <i class="bi bi-envelope me-2"></i>Me contacter
-                        </a>
-                    </div>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Section Services / Compétences -->
-    <section id="services" class="py-5 bg-white text-dark">
-        <div class="container py-4">
+    <!-- Section Services / Compétences DYNAMIQUE -->
+    <section id="services" class="py-5 text-white position-relative overflow-hidden" style="background-color: #002ba7 !important;">
+        <div class="container py-5">
             <div class="text-center mb-5">
-                <span class="text-primary fw-bold text-uppercase tracking-wider">Expertise</span>
-                <h2 class="display-5 fw-bold mt-2">Ce que je réalise</h2>
-                <p class="text-muted fs-5">Des solutions techniques performantes adaptées à vos objectifs</p>
+                <span class="badge bg-success text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm">
+                    <i class="bi bi-gear-fill me-1"></i> Expertise
+                </span>
+                <h2 class="display-5 fw-bold mt-2 text-white">Ce que je réalise</h2>
+                <p class="text-white-50 fs-5 mx-auto" style="max-width: 600px;">
+                    Des solutions techniques performantes et sur-mesure adaptées à vos objectifs
+                </p>
             </div>
 
-            <div class="row g-4">
-                {% include 'partials/_expertise_card.html.twig' with {
-                    'slug': 'backend',
-                    'title': 'Développement Back-End',
-                    'description': 'Conception d\'applications web robustes et sécurisées avec Symfony, Doctrine ORM et APIs RESTful.',
-                    'icon': 'code-square',
-                    'color': 'primary'
-                } %}
+            <div class="row g-4 text-center align-items-stretch">
+                {% if services is defined and services|length > 0 %}
+                    {% for service in services %}
+                        <div class="col-md-4">
+                            <div class="p-4 p-lg-5 h-100 rounded-4 border border-white border-opacity-15 shadow-sm d-flex flex-column justify-content-between transition-all" style="background-color: rgba(255, 255, 255, 0.08);">
+                                <div>
+                                    {% if service.badgeText %}
+                                        <div class="d-inline-block mb-3">
+                                            <span class="badge bg-{{ service.badgeColor ?? 'info' }} text-{{ service.badgeColor == 'warning' or service.badgeColor == 'info' ? 'dark' : 'white' }} px-3 py-1 rounded-pill small fw-bold shadow-sm text-uppercase">
+                                                {{ service.badgeText }}
+                                            </span>
+                                        </div>
+                                    {% endif %}
 
-                {% include 'partials/_expertise_card.html.twig' with {
-                    'slug': 'frontend',
-                    'title': 'UI/UX & Front-End',
-                    'description': 'Intégration d\'interfaces élégantes, réactives et accessibles avec JavaScript, Twig, Bootstrap et Tailwind.',
-                    'icon': 'palette',
-                    'color': 'success'
-                } %}
+                                    {% if service.icon %}
+                                        <div class="mb-3 text-{{ service.badgeColor ?? 'info' }}">
+                                            <i class="bi {{ service.icon }} display-3"></i>
+                                        </div>
+                                    {% endif %}
 
-                {% include 'partials/_expertise_card.html.twig' with {
-                    'slug': 'cms',
-                    'title': 'WordPress & CMS',
-                    'description': 'Développement de thèmes sur-mesure, extensions PHP personnalisées (ACF, CPT) et sites vitrines.',
-                    'icon': 'wordpress',
-                    'color': 'warning'
-                } %}
+                                    <h3 class="h4 fw-bold text-white mb-3 text-uppercase tracking-wider">
+                                        {{ service.title }}
+                                    </h3>
+                                    <p class="text-white-50 small lh-base mb-0">
+                                        {{ service.description }}
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 text-center py-4">
+                        <p class="text-white-50 fs-5">Aucun service renseigné pour le moment.</p>
+                    </div>
+                {% endif %}
             </div>
         </div>
     </section>
@@ -130,89 +127,57 @@
         </div>
     </section>
 
-    <!-- Section Veille Technologique -->
+    <!-- Section Veille Technologique Dynamique -->
     <section id="veille-technologique" class="py-5 bg-white">
         <div class="container py-4">
             <div class="text-center mb-5">
                 <span class="text-primary fw-bold text-uppercase tracking-wider">Apprentissage continu</span>
                 <h2 class="display-5 fw-bold mt-2">Ma Veille Technologique</h2>
                 <p class="text-muted fs-5 mx-auto" style="max-width: 700px;">
-                    Une sélection des principales ressources et plateformes que je consulte au quotidien pour rester à l'affût des dernières innovations Web, Symfony, JavaScript et Design UI/UX.
+                    Une sélection des dernières actualités, ressources et innovations techniques que je consulte et partage au quotidien.
                 </p>
             </div>
 
             <div class="row g-4">
-                <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm p-4 rounded-4 position-relative">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="icon-box bg-primary bg-opacity-10 text-primary rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
-                                <i class="bi bi-filetype-php fs-3"></i>
+                {% if veilles is defined and veilles|length > 0 %}
+                    {% for veille in veilles %}
+                        <div class="col-md-6 col-lg-4">
+                            <div class="card border-0 shadow-lg rounded-4 h-100 bg-white p-4 d-flex flex-column">
+                                <div class="card-body p-0 d-flex flex-column h-100">
+                                    <h3 class="h5 fw-bold text-dark mb-2">
+                                        <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="text-decoration-none text-dark hover-primary">
+                                            {{ veille.title }}
+                                        </a>
+                                    </h3>
+                                    
+                                    <div class="text-muted small mb-4 flex-grow-1">
+                                        {{ veille.content|striptags|slice(0, 120) }}...
+                                    </div>
+                                    
+                                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
+                                        <span class="text-muted small">
+                                            <i class="bi bi-calendar3 me-1"></i> {{ veille.createdAt ? veille.createdAt|date('d/m/Y') : '' }}
+                                        </span>
+                                        
+                                        <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="btn btn-sm btn-outline-success fw-bold px-3 py-1 rounded-3">
+                                            Lire <i class="bi bi-arrow-right ms-1"></i>
+                                        </a>
+                                    </div>
+                                </div>
                             </div>
-                            <h3 class="h5 fw-bold mb-0">Symfony &amp; PHP</h3>
                         </div>
-                        <p class="text-muted small mb-3">Ecosystème backend, bonnes pratiques PHP et frameworks.</p>
-                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-                            <li>
-                                <a href="https://symfony.com/blog" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark fw-semibold d-flex align-items-center justify-content-between">
-                                    <span><i class="bi bi-box-arrow-up-right me-2 text-primary fs-7"></i>Symfony Blog</span>
-                                    <span class="badge bg-light text-muted">Officiel</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://stitcher.io" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark fw-semibold d-flex align-items-center justify-content-between">
-                                    <span><i class="bi bi-box-arrow-up-right me-2 text-primary fs-7"></i>Stitcher.io (Brent)</span>
-                                    <span class="badge bg-light text-muted">PHP Modern</span>
-                                </a>
-                            </li>
-                        </ul>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-12 text-center py-4">
+                        <p class="text-muted fs-5">Aucun article de veille pour le moment.</p>
                     </div>
-                </div>
+                {% endif %}
+            </div>
 
-                <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm p-4 rounded-4 position-relative">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="icon-box bg-success bg-opacity-10 text-success rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
-                                <i class="bi bi-palette fs-3"></i>
-                            </div>
-                            <h3 class="h5 fw-bold mb-0">UI/UX &amp; Front-End</h3>
-                        </div>
-                        <p class="text-muted small mb-3">Tendances du webdesign, intégration et expérience utilisateur.</p>
-                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-                            <li>
-                                <a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark fw-semibold d-flex align-items-center justify-content-between">
-                                    <span><i class="bi bi-box-arrow-up-right me-2 text-success fs-7"></i>CSS-Tricks</span>
-                                    <span class="badge bg-light text-muted">CSS &amp; JS</span>
-                                </a>
-                            </li>
-                            <li>
-                                <a href="https://smashingmagazine.com" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark fw-semibold d-flex align-items-center justify-content-between">
-                                    <span><i class="bi bi-box-arrow-up-right me-2 text-success fs-7"></i>Smashing Magazine</span>
-                                    <span class="badge bg-light text-muted">Design/Web</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-
-                <div class="col-md-6 col-lg-4">
-                    <div class="card h-100 border-0 shadow-sm p-4 rounded-4 position-relative">
-                        <div class="d-flex align-items-center mb-3">
-                            <div class="icon-box bg-warning bg-opacity-10 text-warning rounded-3 d-flex align-items-center justify-content-center me-3" style="width: 50px; height: 50px;">
-                                <i class="bi bi-rss fs-3"></i>
-                            </div>
-                            <h3 class="h5 fw-bold mb-0">Communauté &amp; Actu Tech</h3>
-                        </div>
-                        <p class="text-muted small mb-3">Forums, retours d'expériences et actualités généralistes.</p>
-                        <ul class="list-unstyled mb-0 d-flex flex-column gap-2">
-                            <li>
-                                <a href="https://dev.to" target="_blank" rel="noopener noreferrer" class="text-decoration-none text-dark fw-semibold d-flex align-items-center justify-content-between">
-                                    <span><i class="bi bi-box-arrow-up-right me-2 text-warning fs-7"></i>DEV Community</span>
-                                    <span class="badge bg-light text-muted">Articles</span>
-                                </a>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
+            <div class="text-center mt-5">
+                <a href="{{ path('app_veille') }}" class="btn btn-success fw-bold px-4 py-2 rounded-pill shadow-sm">
+                    Voir toute la veille technologique <i class="bi bi-arrow-right ms-1"></i>
+                </a>
             </div>
         </div>
     </section>

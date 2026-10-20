@@ -3,6 +3,7 @@
 namespace App\Entity;
 
 use App\Repository\ExpertiseRepository;
+use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 
 #[ORM\Entity(repositoryClass: ExpertiseRepository::class)]
@@ -14,21 +15,81 @@ class Expertise
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
-    private ?string $nom = null;
+    private ?string $title = null;
+
+    #[ORM\Column(type: Types::TEXT, nullable: true)]
+    private ?string $description = null;
+
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $badgeText = null;
+
+    #[ORM\Column(length: 50, nullable: true)]
+    private ?string $badgeColor = null;
+
+    #[ORM\Column(length: 100, nullable: true)]
+    private ?string $icon = null;
 
     public function getId(): ?int
     {
         return $this->id;
     }
 
-    public function getNom(): ?string
+    public function getTitle(): ?string
     {
-        return $this->nom;
+        return $this->title;
     }
 
-    public function setNom(string $nom): static
+    public function setTitle(string $title): static
     {
-        $this->nom = $nom;
+        $this->title = $title;
+
+        return $this;
+    }
+
+    public function getDescription(): ?string
+    {
+        return $this->description;
+    }
+
+    public function setDescription(?string $description): static
+    {
+        $this->description = $description;
+
+        return $this;
+    }
+
+    public function getBadgeText(): ?string
+    {
+        return $this->badgeText;
+    }
+
+    public function setBadgeText(?string $badgeText): static
+    {
+        $this->badgeText = $badgeText;
+
+        return $this;
+    }
+
+    public function getBadgeColor(): ?string
+    {
+        return $this->badgeColor;
+    }
+
+    public function setBadgeColor(?string $badgeColor): static
+    {
+        $this->badgeColor = $badgeColor;
+
+        return $this;
+    }
+
+    public function getIcon(): ?string
+    {
+        return $this->icon;
+    }
+
+    public function setIcon(?string $icon): static
+    {
+        $this->icon = $icon;
 
         return $this;
     }

@@ -9,6 +9,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\DateTimeField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\SlugField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\UrlField;
@@ -28,7 +29,7 @@ class VeilleCrudController extends AbstractCrudController
             ->setPageTitle('index', 'Gestion de la Veille')
             ->setPageTitle('edit', 'Modifier l\'article')
             ->setPageTitle('new', 'Ajouter un article')
-            ->setDefaultSort(['id' => 'DESC']);
+            ->setDefaultSort(['createdAt' => 'DESC']);
     }
 
     public function configureActions(Actions $actions): Actions
@@ -46,7 +47,7 @@ class VeilleCrudController extends AbstractCrudController
         return [
             IdField::new('id')->hideOnForm(),
             TextField::new('title', 'Titre de la veille'),
-            TextField::new('slug', 'Slug'),
+            SlugField::new('slug', 'Slug')->setTargetFieldName('title')->hideOnIndex(),
             UrlField::new('sourceUrl', 'Lien source / URL externe'),
             TextEditorField::new('content', 'Contenu / Description')->hideOnIndex(),
             DateTimeField::new('createdAt', 'Date de publication'),

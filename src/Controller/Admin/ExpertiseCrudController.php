@@ -3,11 +3,11 @@
 namespace App\Controller\Admin;
 
 use App\Entity\Expertise;
-use EasyCorp\Bundle\EasyAdminBundle\Config\Action;
-use EasyCorp\Bundle\EasyAdminBundle\Config\Actions;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Crud;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
+use EasyCorp\Bundle\EasyAdminBundle\Field\ChoiceField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\IdField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\TextareaField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
 
 class ExpertiseCrudController extends AbstractCrudController
@@ -23,26 +23,24 @@ class ExpertiseCrudController extends AbstractCrudController
             ->setEntityLabelInSingular('Expertise')
             ->setEntityLabelInPlural('Expertises')
             ->setPageTitle('index', 'Gestion des Expertises')
-            ->setPageTitle('edit', 'Modifier l\'expertise')
             ->setPageTitle('new', 'Ajouter une expertise')
-            ->setDefaultSort(['id' => 'DESC']);
-    }
-
-    public function configureActions(Actions $actions): Actions
-    {
-        return $actions
-            ->add(Crud::PAGE_INDEX, Action::DETAIL)
-            ->update(Crud::PAGE_INDEX, Action::EDIT, fn (Action $action) => $action->setIcon('fa fa-edit')->setLabel('Modifier'))
-            ->update(Crud::PAGE_INDEX, Action::DELETE, fn (Action $action) => $action->setIcon('fa fa-trash')->setLabel('Supprimer'))
-            ->update(Crud::PAGE_INDEX, Action::DETAIL, fn (Action $action) => $action->setIcon('fa fa-eye')->setLabel('Consulter'))
-            ->update(Crud::PAGE_INDEX, Action::NEW, fn (Action $action) => $action->setIcon('fa fa-plus')->setLabel('Ajouter une expertise'));
+            ->setPageTitle('edit', 'Modifier l\'expertise')
+            ->setDefaultSort(['id' => 'ASC']);
     }
 
     public function configureFields(string $pageName): iterable
     {
         return [
             IdField::new('id')->hideOnForm(),
-            TextField::new('nom', 'Nom de l\'expertise'),
+            TextField::new('title', 'Titre de l\'expertise'),
+            TextareaField::new('description', 'Description'),
+            TextField::new('badgeText', 'Badge (ex: ROBUSTE, MODERNE)'),
+            ChoiceField::new('badgeColor', 'Couleur du Badge')->setChoices([
+                'Bleu clair (Info)' => 'info',
+                'Vert (Success)' => 'success',
+                'Jaune (Warning)' => 'warning',
+            ]),
+            TextField::new('icon', 'Icône Bootstrap (ex: bi-code-square, bi-palette)'),
         ];
     }
 }

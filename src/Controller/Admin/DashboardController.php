@@ -1,12 +1,15 @@
 <?php
+
 namespace App\Controller\Admin;
 
-use App\Entity\ContactMessage;
+use App\Entity\Expertise;
+use App\Entity\Project;
+use App\Entity\Veille;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminDashboard;
-use EasyCorp\Bundle\EasyAdminBundle\Config\Assets;
 use EasyCorp\Bundle\EasyAdminBundle\Config\Dashboard;
 use EasyCorp\Bundle\EasyAdminBundle\Config\MenuItem;
 use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractDashboardController;
+use EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator;
 use Symfony\Component\HttpFoundation\Response;
 
 #[AdminDashboard(routePath: '/admin', routeName: 'admin')]
@@ -14,24 +17,14 @@ class DashboardController extends AbstractDashboardController
 {
     public function index(): Response
     {
-        return $this->redirect(
-            $this->container->get('EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator')
-                ->setController(ProjectCrudController::class)
-                ->generateUrl()
-        );
+        $adminUrlGenerator = $this->container->get(AdminUrlGenerator::class);
+        return $this->redirect($adminUrlGenerator->setController(ProjectCrudController::class)->generateUrl());
     }
 
     public function configureDashboard(): Dashboard
     {
         return Dashboard::new()
-            ->setTitle('Portfolio Administration')
-            ->setLocales(['fr']);
-    }
-
-    public function configureAssets(): Assets
-    {
-        return parent::configureAssets()
-            ->addCssFile('css/admin-theme.css');
+            ->setTitle('Portfolio Administration');
     }
 
     public function configureMenuItems(): iterable
@@ -40,31 +33,12 @@ class DashboardController extends AbstractDashboardController
 
         yield MenuItem::section('GESTION DU PORTFOLIO');
         
-        yield MenuItem::linkToUrl('Projets', 'fas fa-folder', 
-            $this->container->get('EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator')
-                ->setController(ProjectCrudController::class)
-                ->generateUrl()
-        );
-
-        yield MenuItem::linkToUrl('Veille Technologique', 'fas fa-newspaper', 
-            $this->container->get('EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator')
-                ->setController(VeilleCrudController::class)
-                ->generateUrl()
-        );
-
-        yield MenuItem::linkToUrl('Expertises', 'fas fa-tools', 
-            $this->container->get('EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator')
-                ->setController(ExpertiseCrudController::class)
-                ->generateUrl()
-        );
-
-        yield MenuItem::linkToUrl('Messages de contact', 'fas fa-envelope', 
-            $this->container->get('EasyCorp\Bundle\EasyAdminBundle\Router\AdminUrlGenerator')
-                ->setController(ContactMessageCrudController::class)
-                ->generateUrl()
-        );
+        // Utilisation de linkToRoute pointant vers les index générés par EasyAdmin pour chaque CRUD
+        yield MenuItem::linkToRoute('Projets', 'fa fa-folder', 'admin_project_index');
+        yield MenuItem::linkToRoute('Veille Technologique', 'fa fa-newspaper', 'admin_veille_index');
+        yield MenuItem::linkToRoute('Expertises', 'fa fa-wrench', 'admin_expertise_index');
 
         yield MenuItem::section('SITE PUBLIC');
-        yield MenuItem::linkToRoute('Retour au site', 'fas fa-arrow-left', 'app_home');
+        yield MenuItem::linkToRoute('Retour au site', 'fa fa-arrow-left', 'app_home');
     }
 }
