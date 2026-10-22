@@ -1,46 +1,228 @@
-/* --- Animation d'agrandissement (Scale) --- */
+/* ==========================================================================
+   Variables Globales & Palette Identitaire - BalamaNianthio
+   ========================================================================== */
+:root {
+    --primary-color: #002ba7;        /* Bleu Roi Identitaire */
+    --emerald-color: #00c853;        /* Vert Émeraude Accent */
+    --emerald-hover: #00a843;        /* Vert Survol */
+    --dark-bg: #0b1120;              /* Sombre/Sidebar */
+    --light-bg: #f8f9fa;             /* Fond Clair Général */
+}
+
+/* ==========================================================================
+   Base & Typographie
+   ========================================================================== */
+body {
+    background-color: var(--light-bg);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    color: #1e293b;
+}
+
+/* ==========================================================================
+   Animations Hero Section (Titre & Sous-titre)
+   ========================================================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.hero-title-animated {
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.hero-subtitle-animated {
+    opacity: 0;
+    animation: fadeInUp 0.9s cubic-bezier(0.16, 1, 0.3, 1) 0.3s forwards;
+}
+
+.text-accent-glow {
+    display: inline-block;
+    transition: transform 0.3s ease, text-shadow 0.3s ease;
+}
+
+.text-accent-glow:hover {
+    transform: scale(1.02);
+    text-shadow: 0 0 20px rgba(0, 200, 83, 0.4);
+}
+
+.highlight-word {
+    position: relative;
+    display: inline-block;
+}
+
+.highlight-word::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: -2px;
+    left: 0;
+    background-color: var(--emerald-color);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.4s ease-in-out;
+}
+
+.highlight-word:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+}
+
+/* ==========================================================================
+   Style Cartes Smashing Magazine (Avatars/Icônes Flottants)
+   ========================================================================== */
+.smashing-card-wrapper {
+    margin-top: 40px;
+}
+
+.smashing-card {
+    position: relative;
+    padding-top: 50px !important;
+    overflow: visible !important;
+}
+
+.smashing-avatar-badge {
+    position: absolute;
+    top: -40px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+    border: 3px solid #ffffff;
+    z-index: 3;
+}
+
+.smashing-footer-note {
+    font-style: italic;
+    font-size: 0.8rem;
+    color: #64748b;
+}
+
+.transition-all {
+    transition: all 0.25s ease-in-out;
+}
+
+.tracking-wider {
+    letter-spacing: 0.05em;
+}
+
+/* ==========================================================================
+   Cartes "Domaines d'Expertise"
+   ========================================================================== */
+.expertise-card-blue {
+    background-color: rgba(0, 43, 167, 0.04) !important;
+    border: 1px solid rgba(0, 43, 167, 0.08) !important;
+}
+
+.expertise-card-blue .expertise-title {
+    color: var(--primary-color) !important;
+}
+
+.expertise-card-blue .expertise-btn {
+    background-color: var(--primary-color) !important;
+    color: #ffffff !important;
+}
+
+.expertise-card-green {
+    background-color: rgba(0, 200, 83, 0.05) !important;
+    border: 1px solid rgba(0, 200, 83, 0.12) !important;
+}
+
+.expertise-card-green .expertise-title {
+    color: var(--emerald-hover) !important;
+}
+
+.expertise-card-green .expertise-btn {
+    background-color: var(--emerald-color) !important;
+    color: #ffffff !important;
+}
+
+.expertise-card-dark {
+    background-color: rgba(11, 17, 32, 0.04) !important;
+    border: 1px solid rgba(11, 17, 32, 0.08) !important;
+}
+
+.expertise-card-dark .expertise-title {
+    color: var(--dark-bg) !important;
+}
+
+.expertise-card-dark .expertise-btn {
+    background-color: var(--dark-bg) !important;
+    color: #ffffff !important;
+}
+
+.hover-shadow-lg {
+    transition: transform 0.25s ease, box-shadow 0.25s ease !important;
+}
+
+.hover-shadow-lg:hover {
+    transform: translateY(-6px) !important;
+    box-shadow: 0 16px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+.expertise-btn {
+    border: none !important;
+    transition: opacity 0.2s ease, transform 0.2s ease !important;
+}
+
+.expertise-btn:hover {
+    opacity: 0.92 !important;
+    transform: translateY(-1px) !important;
+}
+
+/* ==========================================================================
+   Animations SVG (Globe Interactif Hero Section)
+   ========================================================================== */
 .animated-globe-svg {
     animation: globeScalePulse 8s ease-in-out infinite;
     transform-origin: center center;
 }
 
-/* --- Animation de changement de couleur de remplissage (Fill) --- */
 .animated-globe-svg .globe-path {
     animation: globeColorCycle 8s ease-in-out infinite;
 }
 
-/* --- Keyframes pour l'effet d'agrandissement et l'ombre néon --- */
 @keyframes globeScalePulse {
     0%, 100% {
         transform: scale(1);
         filter: drop-shadow(0 0 10px rgba(0, 230, 118, 0.4));
     }
     50% {
-        transform: scale(1.12); /* S'agrandit de 12% */
+        transform: scale(1.12);
         filter: drop-shadow(0 0 25px rgba(255, 23, 68, 0.6));
     }
 }
 
-/* --- Keyframes pour le changement progressif des couleurs --- */
 @keyframes globeColorCycle {
     0% {
-        fill: #00e676; /* Vert néon */
+        fill: #00e676;
     }
     25% {
-        fill: #ff1744; /* Rouge éclatant */
+        fill: #ff1744;
     }
     50% {
-        fill: #ff9100; /* Orange vibrant */
+        fill: #ff9100;
     }
     75% {
-        fill: #ffffff; /* Blanc pur */
+        fill: #ffffff;
     }
     100% {
-        fill: #00e676; /* Retour au vert néon */
+        fill: #00e676;
     }
 }
 
-/* --- Style du SVG pour le tracé au défilement et les mouvements organiques (.shape) --- */
 .shape {
     fill: none;
     stroke: #00e676;
@@ -50,223 +232,165 @@
     transition: stroke 0.5s ease;
 }
 
-/* --- Style Moderne pour EasyAdmin --- */
-
-:root {
-    --primary-color: #002ba7;
-    --accent-green: #00c853;
-}
-
-/* Arrière-plan général plus propre */
-body {
-    background-color: #f8f9fa !important;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-}
-
-/* Conteneurs et formulaires en mode "Card" moderne */
-.content-panel, .form-widget, form .content-panel {
-    background: #ffffff !important;
-    border: none !important;
-    border-radius: 1rem !important;
-    box-shadow: 0 .5rem 1rem rgba(0, 0, 0, .03) !important;
-    padding: 2rem !important;
-}
-
-/* Champs de formulaires modernes (Inputs, Textarea, Select) */
-.form-control, .form-select {
-    border: 1px solid #dee2e6 !important;
-    border-radius: 0.5rem !important;
-    padding: 0.75rem 1rem !important;
-    box-shadow: none !important;
-    transition: all 0.2s ease-in-out;
-}
-
-.form-control:focus, .form-select:focus {
-    border-color: var(--primary-color) !important;
-    box-shadow: 0 0 0 0.25rem rgba(0, 43, 167, 0.15) !important;
-}
-
-/* Boutons principaux et d'action */
-.btn-primary, .action-saveAndReturn, .action-saveAndAddAnother {
-    background-color: var(--accent-green) !important;
-    border-color: var(--accent-green) !important;
-    color: #111 !important;
-    font-weight: 600 !important;
-    border-radius: 0.5rem !important;
-    padding: 0.6rem 1.2rem !important;
-    box-shadow: 0 4px 6px rgba(0, 200, 83, 0.2);
-}
-
-.btn-primary:hover, .action-saveAndReturn:hover {
-    background-color: #00b048 !important;
-    border-color: #00b048 !important;
-    color: #000 !important;
-}
-
-/* Boutons secondaires */
-.btn-secondary, .btn-light {
-    border-radius: 0.5rem !important;
-    padding: 0.6rem 1.2rem !important;
-}
-
-/* Sidebar / Menu latéral */
-.sidebar {
-    background-color: #ffffff !important;
-    border-right: 1px solid #edf2f7;
-}
-
-.sidebar .menuItem.active > a {
-    background-color: rgba(0, 43, 167, 0.08) !important;
-    color: var(--primary-color) !important;
-    font-weight: bold;
-    border-radius: 0.5rem;
-}
-
-/* Bouton d'action principal Vert Émeraude */
+/* ==========================================================================
+   Boutons & Inputs Personnalisés (Front-End)
+   ========================================================================== */
 .btn-emerald {
-    background-color: #00c853;
-    border-color: #00c853;
+    background-color: var(--emerald-color) !important;
+    border-color: var(--emerald-color) !important;
+    color: #ffffff !important;
+    font-weight: 600;
 }
+
 .btn-emerald:hover {
-    background-color: #00a843;
-    border-color: #00a843;
+    background-color: var(--emerald-hover) !important;
+    border-color: var(--emerald-hover) !important;
     transform: translateY(-1px);
 }
 
-/* Espacement des labels */
-.tracking-wider {
-    letter-spacing: 0.05em;
-}
-
-/* Focus et interactions sur les inputs */
 .input-group:focus-within .input-group-text {
-    border-color: #002ba7;
+    border-color: var(--primary-color);
     background-color: #f0f4ff !important;
-    color: #002ba7 !important;
+    color: var(--primary-color) !important;
 }
 
 .input-group:focus-within .form-control {
-    border-color: #002ba7;
+    border-color: var(--primary-color);
     background-color: #ffffff !important;
 }
 
-.custom-field {
-    transition: all 0.2s ease-in-out;
-}
-
-.transition-all {
-    transition: all 0.2s ease-in-out;
-}
-
-.transition-all:hover {
-    transform: translateY(-1px);
-}
-
 /* ==========================================================================
-   Thème Personnalisé EasyAdmin - BalamaNianthio
+   Animations Navbar - BalamaNianthio
    ========================================================================== */
-
-:root {
-    --ea-primary-color: #002ba7;
-    --ea-emerald-color: #00c853;
-    --ea-emerald-hover: #00a843;
+.animated-brand {
+    display: inline-flex;
+    align-items: center;
+    transition: transform 0.3s ease;
 }
 
-/* --- Boutons d'Action (Créer / Enregistrer) --- */
-.btn-primary,
-button[type="submit"].action-saveAndReturn {
-    background-color: var(--ea-emerald-color) !important;
-    border-color: var(--ea-emerald-color) !important;
+.animated-brand .brand-arrow {
+    color: var(--emerald-color);
+    display: inline-block;
+    transition: transform 0.3s ease;
+    margin-right: 2px;
+}
+
+.animated-brand:hover {
+    transform: translateX(3px);
+}
+
+.animated-brand:hover .brand-arrow {
+    transform: translateX(-4px) scale(1.2);
+}
+
+.custom-nav-link {
+    position: relative;
+    color: rgba(255, 255, 255, 0.85) !important;
+    transition: color 0.3s ease, transform 0.2s ease !important;
+    padding-bottom: 6px !important;
+}
+
+.custom-nav-link::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 2px;
+    bottom: 2px;
+    left: 0;
+    background-color: var(--emerald-color);
+    transform: scaleX(0);
+    transform-origin: right;
+    transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+    border-radius: 2px;
+}
+
+.custom-nav-link:hover,
+.custom-nav-link.active {
     color: #ffffff !important;
-    font-weight: 600 !important;
-    border-radius: 8px !important;
-    transition: all 0.2s ease-in-out !important;
-    box-shadow: 0 2px 6px rgba(0, 200, 83, 0.25) !important;
-}
-
-.btn-primary:hover,
-button[type="submit"].action-saveAndReturn:hover {
-    background-color: var(--ea-emerald-hover) !important;
-    border-color: var(--ea-emerald-hover) !important;
     transform: translateY(-1px);
-    box-shadow: 0 4px 12px rgba(0, 200, 83, 0.35) !important;
 }
 
-/* Boutons secondaires (Create and add another / Annuler) */
-.btn-secondary,
-.action-saveAndAddAnother {
-    border-radius: 8px !important;
-    font-weight: 500 !important;
-    border-color: #e0e6ed !important;
+.custom-nav-link:hover::after,
+.custom-nav-link.active::after {
+    transform: scaleX(1);
+    transform-origin: left;
 }
 
-/* --- Barre de Navigation Latérale (Sidebar) --- */
-.sidebar {
-    background-color: #0b1120 !important;
+.animated-btn-contact {
+    border: none !important;
+    transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    box-shadow: 0 4px 12px rgba(0, 200, 83, 0.2);
 }
 
-.sidebar .menu-item.active a {
-    background-color: rgba(0, 200, 83, 0.15) !important;
-    color: var(--ea-emerald-color) !important;
-    border-left: 4px solid var(--ea-emerald-color) !important;
-    font-weight: 600 !important;
+.animated-btn-contact:hover {
+    transform: translateY(-2px) scale(1.03) !important;
+    box-shadow: 0 6px 18px rgba(0, 200, 83, 0.4) !important;
+    background-color: #00e676 !important;
 }
 
-.sidebar .menu-item a:hover {
-    background-color: rgba(255, 255, 255, 0.05) !important;
+.animated-btn-login {
+    transition: all 0.3s ease !important;
 }
 
-/* --- Formulaires & Champs de Saisie --- */
-.form-control, 
-.form-select, 
-.ck-editor__editable {
-    border-radius: 8px !important;
-    border: 1px solid #dce2e9 !important;
-    padding: 0.6rem 0.85rem !important;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
+.animated-btn-login:hover {
+    background-color: rgba(255, 255, 255, 0.15) !important;
+    transform: translateY(-2px);
+    border-color: #ffffff !important;
 }
 
-.form-control:focus, 
-.form-select:focus,
-.ck-editor__editable:focus {
-    border-color: var(--ea-primary-color) !important;
-    box-shadow: 0 0 0 0.25rem rgba(0, 43, 167, 0.15) !important;
+.animated-dropdown {
+    display: block;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(12px);
+    transition: opacity 0.25s ease, transform 0.25s ease, visibility 0.25s;
+    border-radius: 12px;
+    border: 1px solid rgba(0, 0, 0, 0.08);
 }
 
-/* Champ verrouillé (Slug) */
-.form-control[readonly], 
-.form-control[disabled] {
-    background-color: #f1f5f9 !important;
-    color: #64748b !important;
+.dropdown.show .animated-dropdown {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
 }
 
-/* Labels de formulaires */
-.form-label {
-    font-weight: 600 !important;
-    color: #1e293b !important;
-    font-size: 0.875rem !important;
-    margin-bottom: 0.4rem !important;
+.animated-dropdown .dropdown-item {
+    transition: background-color 0.2s ease, transform 0.2s ease;
+    padding: 10px 16px;
 }
 
-/* --- Éditeur de Texte Enrichi (TextEditor / Trix / CKEditor) --- */
-.ck-toolbar, .trix-button-row {
-    border-radius: 8px 8px 0 0 !important;
-    border-color: #dce2e9 !important;
-    background-color: #f8fafc !important;
+.animated-dropdown .dropdown-item:hover {
+    transform: translateX(4px);
 }
 
-/* --- Cartes & Conteneurs de Contenu --- */
-.content-panel {
-    background: #ffffff !important;
-    border-radius: 12px !important;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03) !important;
-    border: 1px solid #f0f3f6 !important;
-    padding: 1.75rem !important;
+.custom-toggler {
+    width: 30px;
+    height: 24px;
+    position: relative;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
 }
 
-/* Titres de page (ex: Créer un Article de Veille) */
-.content-header-title h1 {
-    color: #0b1120 !important;
-    font-weight: 700 !important;
-    letter-spacing: -0.02em !important;
+.toggler-bar {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background-color: #ffffff;
+    border-radius: 3px;
+    transition: all 0.3s ease-in-out;
+}
+
+.custom-toggler[aria-expanded="true"] .toggler-bar:nth-child(1) {
+    transform: translateY(10.5px) rotate(45deg);
+}
+
+.custom-toggler[aria-expanded="true"] .toggler-bar:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-10px);
+}
+
+.custom-toggler[aria-expanded="true"] .toggler-bar:nth-child(3) {
+    transform: translateY(-10.5px) rotate(-45deg);
 }

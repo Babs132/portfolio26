@@ -1,60 +1,70 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Veille Technologique - BalamaNianthio{% endblock %}
+{% block title %}Veille Technologique - BalamaNianthio | Développeur Web & UI/UX Designer{% endblock %}
 
 {% block body %}
-<div class="container py-5">
-    <!-- En-tête de la page -->
-    <div class="row justify-content-center text-center mb-5">
-        <div class="col-lg-8">
-            <span class="badge bg-success bg-opacity-10 text-success fw-bold text-uppercase px-3 py-2 rounded-pill mb-3 tracking-wider">
-                Veille Technologique
+<section class="py-5 bg-light min-vh-100">
+    <div class="container py-4">
+        
+        <!-- En-tête de la page -->
+        <div class="text-center mb-5">
+            <span class="badge text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm" style="background-color: #00c853 !important;">
+                Apprentissage continu
             </span>
-            <h1 class="display-4 fw-bold text-dark mt-2">Mes articles & découvertes</h1>
-            <p class="fs-5 text-dark-50 mx-auto" style="max-width: 650px;">
+            <h1 class="display-5 fw-bold mt-2 text-dark">Mes articles & découvertes</h1>
+            <p class="text-muted fs-5 mx-auto" style="max-width: 650px;">
                 Suivi des tendances, des nouveautés framework et des innovations techniques qui animent mon parcours.
             </p>
         </div>
-    </div>
 
-    <!-- Liste des veilles -->
-    <div class="row g-4">
-        {% for veille in veilles %}
-            <div class="col-md-6 col-lg-4">
-                <div class="card border-0 shadow-lg rounded-4 h-100 bg-white p-4 d-flex flex-column">
-                    <div class="card-body p-0 d-flex flex-column h-100">
-                        
-                        <!-- Titre cliquable vers le détail (avec sécurité anti-slug URL) -->
-                        <h3 class="h5 fw-bold text-dark mb-2">
-                            <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="text-decoration-none text-dark hover-primary">
+        <!-- Liste des veilles (Style Smashing avec Vert #00c853) -->
+        <div class="row g-4 align-items-stretch">
+            {% for veille in veilles %}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 rounded-4 p-4 d-flex flex-column justify-content-between shadow-sm hover-shadow-lg expertise-card-green">
+                        <div>
+                            <!-- Badge de Date de publication -->
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <span class="badge bg-white text-success px-3 py-1 rounded-pill small fw-bold shadow-sm">
+                                    <i class="bi bi-calendar3 me-1"></i> {{ veille.createdAt ? veille.createdAt|date('d/m/Y') : 'Récents' }}
+                                </span>
+                            </div>
+
+                            <!-- Titre de l'article -->
+                            <h3 class="h4 fw-bold mb-3 lh-sm text-dark">
                                 {{ veille.title }}
-                            </a>
-                        </h3>
-                        
-                        <!-- Extrait du contenu -->
-                        <div class="text-muted small mb-4 flex-grow-1">
-                            {{ veille.content|striptags|slice(0, 120) }}...
-                        </div>
-                        
-                        <!-- Pied de carte -->
-                        <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                            <span class="text-muted small">
-                                <i class="bi bi-calendar3 me-1"></i> {{ veille.createdAt ? veille.createdAt|date('d/m/Y') : '' }}
-                            </span>
-                            
-                            <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="btn btn-sm btn-outline-success fw-bold px-3 py-1 rounded-3">
-                                Lire <i class="bi bi-arrow-right ms-1"></i>
-                            </a>
+                            </h3>
+
+                            <!-- Extrait du contenu nettoyé du HTML -->
+                            <p class="text-secondary small lh-base mb-4 fs-6">
+                                {{ veille.content|striptags|slice(0, 120) }}...
+                            </p>
                         </div>
 
+                        <!-- Bouton Massif Plein Vert Émeraude -->
+                        <div class="pt-2 mt-auto">
+                            <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="btn text-white w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 border-0" style="background-color: #00c853 !important;">
+                                Lire l'article <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
                     </div>
                 </div>
-            </div>
-        {% else %}
-            <div class="col-12 text-center py-5">
-                <div class="text-muted fs-5">Aucun article de veille pour le moment.</div>
-            </div>
-        {% endfor %}
+            {% else %}
+                <div class="col-12 text-center py-5">
+                    <div class="p-5 bg-white rounded-4 shadow-sm mx-auto border" style="max-width: 500px;">
+                        <p class="text-muted mb-0 fs-5">Aucun article de veille pour le moment.</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Bouton Retour -->
+        <div class="text-center mt-5">
+            <a href="{{ path('app_home') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold shadow-sm">
+                <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
+            </a>
+        </div>
+
     </div>
-</div>
+</section>
 {% endblock %}

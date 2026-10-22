@@ -1,52 +1,98 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ project.title }} - BalamaNianthio{% endblock %}
+{% block title %}{{ project.title }} - Détail du Projet | BalamaNianthio{% endblock %}
 
 {% block body %}
-<div class="container py-5">
-    <nav aria-label="breadcrumb" class="mb-4">
-        <ol class="breadcrumb">
-            <li class="breadcrumb-item"><a href="{{ path('app_home') }}" class="text-success text-decoration-none">Accueil</a></li>
-            <li class="breadcrumb-item"><a href="{{ path('project_index') }}" class="text-success text-decoration-none">Projets</a></li>
-            <li class="breadcrumb-item active text-white-50" aria-current="page">{{ project.title }}</li>
-        </ol>
-    </nav>
+<section class="py-5 bg-light min-vh-100">
+    <div class="container py-4">
+        
+        <!-- Fil d'Ariane -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb small text-muted">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}" class="text-decoration-none text-muted">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}#projets" class="text-decoration-none text-muted">Projets</a></li>
+                <li class="breadcrumb-item active text-dark fw-semibold" aria-current="page">{{ project.title }}</li>
+            </ol>
+        </nav>
 
-    <div class="row g-5">
-        <div class="col-lg-8">
-            <h1 class="display-4 fw-bold mb-3 text-dark">{{ project.title }}</h1>
-            <div class="mb-4">
-                <span class="badge bg-success fs-6 p-2">{{ project.technologies }}</span>
-            </div>
+        <div class="row g-4">
+            <!-- Colonne Principale (Titre, Badges, Image & Description) -->
+            <div class="col-lg-8">
+                
+                <!-- Titre & Badges Dynamiques -->
+                <div class="mb-4">
+                    <h1 class="display-4 fw-bold text-dark mb-3 lh-sm">
+                        {{ project.title }}
+                    </h1>
 
-            <!-- Affichage de l'image / capture du projet -->
-            {% if project.image %}
-                <div class="mb-4 rounded-4 overflow-hidden shadow-sm border">
-                    <img src="{{ asset('images/' ~ project.image) }}" class="img-fluid w-100 object-fit-cover" alt="{{ project.title }}">
+                    {% if project.technologies %}
+                        <div class="d-flex flex-wrap gap-2 mb-3">
+                            {% for tech in project.technologies|split(',') %}
+                                <span class="badge text-white px-3 py-2 rounded-2 fw-bold text-uppercase shadow-sm" style="background-color: #00c853 !important; font-size: 0.75rem;">
+                                    {{ tech|trim }}
+                                </span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
                 </div>
-            {% endif %}
 
-            <div class="fs-5 text-dark lh-base mb-4">
-                {{ project.description|raw }}
+                <!-- Zone d'Image Dynamique / Maquette Navigateur -->
+                <div class="card border-0 shadow-sm rounded-4 overflow-hidden mb-4 bg-white">
+                    <div class="bg-light p-1 border-bottom d-flex align-items-center px-3" style="height: 35px;">
+                        <div class="d-flex gap-1">
+                            <span class="rounded-circle bg-danger opacity-75 d-inline-block" style="width: 10px; height: 10px;"></span>
+                            <span class="rounded-circle bg-warning opacity-75 d-inline-block" style="width: 10px; height: 10px;"></span>
+                            <span class="rounded-circle bg-success opacity-75 d-inline-block" style="width: 10px; height: 10px;"></span>
+                        </div>
+                    </div>
+                    
+                    {% if project.image %}
+                        {# Utilisation du dossier public/images/ configuré dans EasyAdmin #}
+                        <img src="{{ asset('images/' ~ project.image) }}" class="w-100 h-auto object-fit-cover" alt="{{ project.title }}">
+                    {% else %}
+                        <div class="p-5 text-center bg-light text-muted py-5 d-flex flex-column align-items-center justify-content-center" style="min-height: 320px;">
+                            <i class="bi bi-window-desktop display-1 text-secondary opacity-50 mb-3"></i>
+                            <h3 class="h5 fw-bold text-dark mb-1">{{ project.title }}</h3>
+                            <p class="small text-muted mb-0">Aperçu visuel indisponible</p>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Contenu & Description Dynamique -->
+                <div class="content text-secondary fs-5 lh-lg mb-5">
+                    {{ project.description|raw }}
+                </div>
+
             </div>
 
-            {% if project.projectUrl %}
-                <a href="{{ project.projectUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success btn-lg px-4 py-3 fw-bold shadow">
-                    <i class="bi bi-box-arrow-up-right me-2"></i>Visiter le site / Code source
-                </a>
-            {% endif %}
-        </div>
+            <!-- Sidebar Droite Dynamique -->
+            <div class="col-lg-4">
+                <div class="card border-0 rounded-4 p-4 shadow-sm bg-white sticky-top" style="top: 20px;">
+                    <h3 class="h5 fw-bold text-dark mb-3">Informations</h3>
+                    
+                    <div class="mb-4">
+                        <span class="text-muted small d-block mb-1">Technologies :</span>
+                        <strong class="text-dark small">{{ project.technologies ? project.technologies : 'Non spécifié' }}</strong>
+                    </div>
 
-        <div class="col-lg-4">
-            <div class="card border-0 shadow-sm rounded-4 p-4 bg-light text-dark">
-                <h4 class="fw-bold mb-3">Informations</h4>
-                <p class="mb-2"><strong>Technologies :</strong> {{ project.technologies }}</p>
-                <hr>
-                <a href="{{ path('project_index') }}" class="btn btn-outline-dark w-100 fw-bold">
-                    <i class="bi bi-arrow-left me-2"></i>Retour aux projets
-                </a>
+                    {# Lien dynamique pointant vers la propriété projectUrl définie dans le contrôleur #}
+                    {% if project.projectUrl %}
+                        <div class="mb-4">
+                            <a href="{{ project.projectUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-primary w-100 py-2 rounded-3 fw-bold shadow-sm border-0 d-flex align-items-center justify-content-center gap-2" style="background-color: #002ba7 !important;">
+                                Visit Site <i class="bi bi-box-arrow-up-right"></i>
+                            </a>
+                        </div>
+                    {% endif %}
+
+                    <hr class="text-muted opacity-25 my-3">
+
+                    <a href="{{ path('app_home') }}#projets" class="btn btn-outline-dark w-100 py-2 rounded-3 fw-semibold small text-center">
+                        &larr; Retour aux projets
+                    </a>
+                </div>
             </div>
         </div>
+
     </div>
-</div>
+</section>
 {% endblock %}

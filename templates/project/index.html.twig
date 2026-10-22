@@ -1,75 +1,70 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes Projets - BalamaNianthio{% endblock %}
+{% block title %}Mes Projets - BalamaNianthio | Développeur Web & UI/UX Designer{% endblock %}
 
 {% block body %}
-<div class="py-5 bg-light min-vh-100">
+<section class="py-5 bg-light min-vh-100">
     <div class="container py-4">
+        
         <!-- En-tête de section -->
-        <div class="row text-center mb-5">
-            <div class="col-lg-8 mx-auto">
-                <span class="badge bg-success bg-opacity-10 text-success fw-bold text-uppercase px-3 py-2 rounded-pill mb-3">Réalisations</span>
-                <h1 class="display-4 fw-bold text-dark mb-3">Tous mes projets</h1>
-                <p class="lead text-muted">
-                    Explorez mes réalisations en développement full-stack, applications Symfony, Next.js et interfaces UI/UX.
-                </p>
-            </div>
+        <div class="text-center mb-5">
+            <span class="badge text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm" style="background-color: #002ba7 !important;">
+                Réalisations
+            </span>
+            <h1 class="display-5 fw-bold mt-2 text-dark">Tous mes projets</h1>
+            <p class="text-muted fs-5 mx-auto" style="max-width: 650px;">
+                Explorez l'ensemble de mes réalisations en développement full-stack, applications Symfony, Next.js et interfaces UI/UX.
+            </p>
         </div>
 
-        <!-- Grille des projets 100% Bootstrap -->
-        <div class="row g-4">
+        <!-- Grille des projets moderne (Style Smashing avec Bleu ROI #002ba7) -->
+        <div class="row g-4 align-items-stretch">
             {% for project in projects %}
-                {# Attribution d'une image thématique propre si l'image par défaut est utilisée #}
-                {% set imgSrc = project.image %}
-                {% if not imgSrc or imgSrc == 'default-project.jpg' %}
-                    {% if 'Streaming' in project.title or 'Audio' in project.title %}
-                        {% set imgSrc = 'https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&w=800&q=80' %}
-                    {% elseif 'Design' in project.title or 'Figma' in project.technologies %}
-                        {% set imgSrc = 'https://images.unsplash.com/photo-1581291518857-4e27b48ff24e?auto=format&fit=crop&w=800&q=80' %}
-                    {% else %}
-                        {% set imgSrc = 'https://images.unsplash.com/photo-1555066931-4365d14bab8c?auto=format&fit=crop&w=800&q=80' %}
-                    {% endif %}
-                {% else %}
-                    {% set imgSrc = asset('images/' ~ project.image) %}
-                {% endif %}
-
-                <div class="col-md-4">
-                    <div class="card border-0 shadow-sm rounded-4 h-100 overflow-hidden bg-white">
-                        
-                        <!-- Image de la carte avec classes utilitaires Bootstrap -->
-                        <div class="ratio ratio-16x9 bg-light overflow-hidden">
-                            <img src="{{ imgSrc }}" class="w-100 h-100 object-fit-cover" alt="{{ project.title }}">
-                        </div>
-
-                        <!-- Corps de la carte -->
-                        <div class="card-body p-4 d-flex flex-column">
-                            <div class="mb-2">
-                                <span class="badge bg-success bg-opacity-10 text-success px-2 py-1 small fw-semibold">
-                                    {{ project.technologies }}
+                <div class="col-md-6 col-lg-4">
+                    <div class="card h-100 border-0 rounded-4 p-4 d-flex flex-column justify-content-between shadow-sm hover-shadow-lg expertise-card-blue">
+                        <div>
+                            <!-- Badge de technologie principal -->
+                            <div class="d-flex align-items-center justify-content-between mb-3">
+                                <span class="badge bg-white text-primary px-3 py-1 rounded-pill small fw-bold text-uppercase shadow-sm">
+                                    {{ project.technologies ? (project.technologies|split(',')[0]) : 'WEB APP' }}
                                 </span>
                             </div>
 
-                            <h3 class="h5 fw-bold text-dark mb-2">{{ project.title }}</h3>
-                            <p class="text-muted small flex-grow-1 mb-4">
-                                {{ project.description|slice(0, 100) }}...
+                            <!-- Titre du projet -->
+                            <h3 class="h3 fw-bold mb-3 lh-sm text-dark" style="font-size: 1.65rem;">
+                                {{ project.title }}
+                            </h3>
+
+                            <!-- Description propre sans balises HTML -->
+                            <p class="text-secondary small lh-base mb-4 fs-6">
+                                {{ project.description|striptags|slice(0, 130) }}...
                             </p>
-                            
-                            <div class="mt-auto pt-3 border-top">
-                                <a href="{{ path('project_show', {'id': project.id}) }}" class="btn btn-outline-dark btn-sm rounded-pill px-4 fw-semibold w-100 stretched-link">
-                                    Voir le détail <i class="bi bi-arrow-right ms-1"></i>
-                                </a>
-                            </div>
+                        </div>
+
+                        <!-- Bouton Massif Plein Bleu ROI -->
+                        <div class="pt-2 mt-auto">
+                            <a href="{{ path('project_show', {'id': project.id}) }}" class="btn btn-primary w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 border-0" style="background-color: #002ba7 !important;">
+                                Voir le projet <i class="bi bi-arrow-right"></i>
+                            </a>
                         </div>
                     </div>
                 </div>
             {% else %}
                 <div class="col-12 text-center py-5">
                     <div class="p-5 bg-white rounded-4 shadow-sm mx-auto border" style="max-width: 500px;">
-                        <p class="text-muted mb-0">Aucun projet n'a été ajouté pour le moment.</p>
+                        <p class="text-muted mb-0 fs-5">Aucun projet n'a été ajouté pour le moment.</p>
                     </div>
                 </div>
             {% endfor %}
         </div>
+
+        <!-- Bouton Retour -->
+        <div class="text-center mt-5">
+            <a href="{{ path('app_home') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold shadow-sm">
+                <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
+            </a>
+        </div>
+
     </div>
-</div>
+</section>
 {% endblock %}

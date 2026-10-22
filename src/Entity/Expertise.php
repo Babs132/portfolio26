@@ -17,6 +17,9 @@ class Expertise
     #[ORM\Column(length: 255)]
     private ?string $title = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $slug = null;
+
     #[ORM\Column(type: Types::TEXT, nullable: true)]
     private ?string $description = null;
 
@@ -28,6 +31,9 @@ class Expertise
 
     #[ORM\Column(length: 100, nullable: true)]
     private ?string $icon = null;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $image = null;
 
     public function getId(): ?int
     {
@@ -42,7 +48,17 @@ class Expertise
     public function setTitle(string $title): static
     {
         $this->title = $title;
+        return $this;
+    }
 
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(?string $slug): static
+    {
+        $this->slug = $slug;
         return $this;
     }
 
@@ -54,7 +70,6 @@ class Expertise
     public function setDescription(?string $description): static
     {
         $this->description = $description;
-
         return $this;
     }
 
@@ -66,7 +81,6 @@ class Expertise
     public function setBadgeText(?string $badgeText): static
     {
         $this->badgeText = $badgeText;
-
         return $this;
     }
 
@@ -78,7 +92,6 @@ class Expertise
     public function setBadgeColor(?string $badgeColor): static
     {
         $this->badgeColor = $badgeColor;
-
         return $this;
     }
 
@@ -90,7 +103,17 @@ class Expertise
     public function setIcon(?string $icon): static
     {
         $this->icon = $icon;
+        return $this;
+    }
 
+    public function getImage(): ?string
+    {
+        return $this->image;
+    }
+
+    public function setImage(?string $image): static
+    {
+        $this->image = $image;
         return $this;
     }
 }

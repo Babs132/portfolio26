@@ -1,56 +1,90 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Mes Expertises - BalamaNianthio{% endblock %}
+{% block title %}Domaines d'Expertise - BalamaNianthio | Développeur Web & UI/UX Designer{% endblock %}
 
 {% block body %}
-<section class="py-5 text-white min-vh-100 d-flex align-items-center" style="background-color: #002ba7 !important;">
-    <div class="container py-5">
+<section class="py-5 bg-light min-vh-100">
+    <div class="container py-4">
         
         <!-- En-tête -->
         <div class="text-center mb-5">
-            <span class="badge bg-success text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm">
-                <i class="bi bi-gear-fill me-1"></i> Expertise
+            <span class="badge text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm" style="background-color: var(--emerald-color) !important;">
+                <i class="bi bi-gear-fill me-1"></i> Domaines d'Expertise
             </span>
-            <h1 class="display-4 fw-bold mt-2 text-white">Ce que je réalise</h1>
-            <p class="text-white-50 fs-5 mx-auto" style="max-width: 600px;">
-                Des solutions techniques performantes et sur-mesure adaptées à vos objectifs.
+            <h1 class="display-5 fw-bold mt-2 text-dark">Ce que je réalise</h1>
+            <p class="text-muted fs-5 mx-auto" style="max-width: 680px;">
+                Des prestations techniques globales et sur-mesure pour accompagner vos projets de la conception UI/UX jusqu'à la mise en production.
             </p>
         </div>
 
-        <!-- Grille des expertises dynamiques -->
-        <div class="row g-4 text-center align-items-stretch">
-            {% for item in expertises %}
-                <div class="col-md-4">
-                    <div class="p-4 p-lg-5 h-100 rounded-4 border border-white border-opacity-15 shadow-sm d-flex flex-column justify-content-between transition-all" style="background-color: rgba(255, 255, 255, 0.08);">
-                        <div>
-                            {% if item.badgeText %}
-                                <div class="d-inline-block mb-3">
-                                    <span class="badge bg-{{ item.badgeColor ?? 'info' }} text-{{ item.badgeColor == 'warning' or item.badgeColor == 'info' ? 'dark' : 'white' }} px-3 py-1 rounded-pill small fw-bold shadow-sm text-uppercase">
-                                        {{ item.badgeText }}
-                                    </span>
-                                </div>
-                            {% endif %}
+        <!-- Grille des expertises -->
+        <div class="row g-4 align-items-stretch">
+            {% if expertises is defined and expertises|length > 0 %}
+                {% for item in expertises %}
+                    
+                    {% set index = loop.index0 % 3 %}
+                    {% if index == 0 %}
+                        {% set cardTheme = 'expertise-card-blue' %}
+                        {% set iconColor = 'var(--primary-color)' %}
+                    {% elseif index == 1 %}
+                        {% set cardTheme = 'expertise-card-green' %}
+                        {% set iconColor = 'var(--emerald-color)' %}
+                    {% else %}
+                        {% set cardTheme = 'expertise-card-dark' %}
+                        {% set iconColor = 'var(--dark-bg)' %}
+                    {% endif %}
 
-                            {% if item.icon %}
-                                <div class="mb-3 text-{{ item.badgeColor ?? 'info' }}">
-                                    <i class="bi {{ item.icon }} display-3"></i>
-                                </div>
-                            {% endif %}
+                    <div class="col-md-6 col-lg-4 smashing-card-wrapper">
+                        <div class="card h-100 border-0 rounded-4 p-4 text-center d-flex flex-column justify-content-between shadow-sm hover-shadow-lg smashing-card {{ cardTheme }}">
+                            
+                            <!-- Macaron / Avatar Circulaire Flottant Centré -->
+                            <div class="smashing-avatar-badge">
+                                {% if item.image %}
+                                    <img src="{{ asset('uploads/projets/' ~ item.image) }}" alt="{{ item.title }}" class="w-100 h-100 rounded-circle object-fit-cover">
+                                {% else %}
+                                    {% set iconName = item.icon ? (item.icon starts with 'bi-' ? item.icon : 'bi-' ~ item.icon) : 'bi-code-square' %}
+                                    <i class="bi {{ iconName }} fs-2" style="color: {{ iconColor }};"></i>
+                                {% endif %}
+                            </div>
 
-                            <h3 class="h4 fw-bold text-white mb-3 text-uppercase tracking-wider">
-                                {{ item.title }}
-                            </h3>
-                            <p class="text-white-50 small lh-base mb-0">
-                                {{ item.description }}
-                            </p>
+                            <div>
+                                <!-- Titre de l'expertise -->
+                                <h3 class="h3 fw-bold mb-3 lh-sm text-center expertise-title" style="font-size: 1.6rem;">
+                                    {{ item.title }}
+                                </h3>
+
+                                <!-- Description nettoyée des balises HTML -->
+                                <p class="text-secondary small lh-base mb-4 fs-6">
+                                    {{ item.description|striptags }}
+                                </p>
+                            </div>
+
+                            <!-- Bouton qui pointe vers la page de détail de l'expertise -->
+                            <div class="pt-2 mt-auto">
+                                <a href="{{ path('app_expertise_show', {id: item.id}) }}" class="btn w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 expertise-btn">
+                                     Découvrir cette expertise <i class="bi bi-arrow-right"></i>
+                                </a>
+
+                                <div class="mt-2 text-center">
+                                    <span class="smashing-footer-note">Accompagnement &amp; solution sur-mesure</span>
+                                </div>
+                            </div>
+
                         </div>
                     </div>
-                </div>
+                {% endfor %}
             {% else %}
                 <div class="col-12 text-center py-5">
-                    <p class="text-white-50 fs-5">Aucune expertise enregistrée pour le moment.</p>
+                    <p class="text-muted fs-5">Aucune expertise renseignée pour le moment.</p>
                 </div>
-            {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Bouton de retour -->
+        <div class="text-center mt-5">
+            <a href="{{ path('app_home') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold shadow-sm">
+                <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
+            </a>
         </div>
 
     </div>

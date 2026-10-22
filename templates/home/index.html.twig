@@ -16,68 +16,88 @@
             </div>
         </div>
 
-        <!-- Contenu Premier Plan -->
+        <!-- Contenu Premier Plan avec Animations Intégrées -->
         <div class="container-fluid px-4 px-md-5 py-5 position-relative" style="z-index: 2;">
             <div class="row">
                 <div class="col-lg-8 text-start">
-                    <h1 class="fw-bold text-white mb-4 lh-sm" style="font-size: clamp(3rem, 6vw, 5.5rem) !important; font-weight: 800 !important;">
-                        Développement Web &amp; UI/UX Design
+                    <h1 class="fw-bold text-white mb-4 lh-sm hero-title-animated" style="font-size: clamp(3rem, 6vw, 5.5rem) !important; font-weight: 800 !important;">
+                        Développement Web <span class="text-accent-glow">&amp; UI/UX Design</span>
                     </h1>
 
-                    <p class="text-white-50 mb-0 lh-base" style="max-width: 780px; font-size: clamp(1.3rem, 2.5vw, 1.8rem) !important;">
-                        Conception d'<strong class="text-white">interfaces modernes</strong> &amp; d'<strong class="text-white">architectures sur-mesure</strong> (Symfony, PHP, JavaScript).
+                    <p class="text-white-50 mb-0 lh-base hero-subtitle-animated" style="max-width: 780px; font-size: clamp(1.3rem, 2.5vw, 1.8rem) !important;">
+                        Conception d'<strong class="text-white highlight-word">interfaces modernes</strong> &amp; d'<strong class="text-white highlight-word">architectures sur-mesure</strong> (Symfony, PHP, JavaScript).
                     </p>
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- Section Services / Compétences DYNAMIQUE -->
-    <section id="services" class="py-5 text-white position-relative overflow-hidden" style="background-color: #002ba7 !important;">
+    <!-- Section Services / Domaines d'Expertise (Style Smashing avec Badge Flottant) -->
+    <section id="services" class="py-5 bg-light position-relative overflow-hidden">
         <div class="container py-5">
             <div class="text-center mb-5">
-                <span class="badge bg-success text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm">
+                <span class="badge text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm" style="background-color: var(--emerald-color) !important;">
                     <i class="bi bi-gear-fill me-1"></i> Expertise
                 </span>
-                <h2 class="display-5 fw-bold mt-2 text-white">Ce que je réalise</h2>
-                <p class="text-white-50 fs-5 mx-auto" style="max-width: 600px;">
+                <h2 class="display-5 fw-bold mt-2 text-dark">Ce que je réalise</h2>
+                <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
                     Des solutions techniques performantes et sur-mesure adaptées à vos objectifs
                 </p>
             </div>
 
-            <div class="row g-4 text-center align-items-stretch">
+            <div class="row g-4 align-items-stretch">
                 {% if services is defined and services|length > 0 %}
                     {% for service in services %}
-                        <div class="col-md-4">
-                            <div class="p-4 p-lg-5 h-100 rounded-4 border border-white border-opacity-15 shadow-sm d-flex flex-column justify-content-between transition-all" style="background-color: rgba(255, 255, 255, 0.08);">
+                        {% set index = loop.index0 % 3 %}
+                        {% if index == 0 %}
+                            {% set cardTheme = 'expertise-card-blue' %}
+                            {% set iconColor = 'var(--primary-color)' %}
+                        {% elseif index == 1 %}
+                            {% set cardTheme = 'expertise-card-green' %}
+                            {% set iconColor = 'var(--emerald-color)' %}
+                        {% else %}
+                            {% set cardTheme = 'expertise-card-dark' %}
+                            {% set iconColor = 'var(--dark-bg)' %}
+                        {% endif %}
+
+                        <div class="col-md-6 col-lg-4 smashing-card-wrapper">
+                            <div class="card h-100 border-0 rounded-4 p-4 text-center d-flex flex-column justify-content-between shadow-sm hover-shadow-lg smashing-card {{ cardTheme }}">
+                                
+                                <!-- Badge / Avatar Circulaire Flottant -->
+                                <div class="smashing-avatar-badge">
+                                    {% if service.image %}
+                                        <img src="{{ asset('uploads/projets/' ~ service.image) }}" alt="{{ service.title }}" class="w-100 h-100 rounded-circle object-fit-cover">
+                                    {% else %}
+                                        {% set iconName = service.icon ? (service.icon starts with 'bi-' ? service.icon : 'bi-' ~ service.icon) : 'bi-code-square' %}
+                                        <i class="bi {{ iconName }} fs-2" style="color: {{ iconColor }};"></i>
+                                    {% endif %}
+                                </div>
+
                                 <div>
-                                    {% if service.badgeText %}
-                                        <div class="d-inline-block mb-3">
-                                            <span class="badge bg-{{ service.badgeColor ?? 'info' }} text-{{ service.badgeColor == 'warning' or service.badgeColor == 'info' ? 'dark' : 'white' }} px-3 py-1 rounded-pill small fw-bold shadow-sm text-uppercase">
-                                                {{ service.badgeText }}
-                                            </span>
-                                        </div>
-                                    {% endif %}
-
-                                    {% if service.icon %}
-                                        <div class="mb-3 text-{{ service.badgeColor ?? 'info' }}">
-                                            <i class="bi {{ service.icon }} display-3"></i>
-                                        </div>
-                                    {% endif %}
-
-                                    <h3 class="h4 fw-bold text-white mb-3 text-uppercase tracking-wider">
+                                    <h3 class="h3 fw-bold mb-3 lh-sm text-center expertise-title" style="font-size: 1.6rem;">
                                         {{ service.title }}
                                     </h3>
-                                    <p class="text-white-50 small lh-base mb-0">
-                                        {{ service.description }}
+
+                                    <p class="text-secondary small lh-base mb-4 fs-6">
+                                        {{ service.description|striptags }}
                                     </p>
+                                </div>
+
+                                <div class="pt-2 mt-auto">
+                                    <a href="{{ path('app_expertise_show', {id: service.id}) }}" class="btn w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 expertise-btn">
+                                         Découvrir cette expertise <i class="bi bi-arrow-right"></i>
+                                    </a>
+
+                                    <div class="mt-2 text-center">
+                                        <span class="smashing-footer-note">Accompagnement &amp; solution sur-mesure</span>
+                                    </div>
                                 </div>
                             </div>
                         </div>
                     {% endfor %}
                 {% else %}
                     <div class="col-12 text-center py-4">
-                        <p class="text-white-50 fs-5">Aucun service renseigné pour le moment.</p>
+                        <p class="text-muted fs-5">Aucune expertise renseignée pour le moment.</p>
                     </div>
                 {% endif %}
             </div>
@@ -85,38 +105,42 @@
     </section>
 
     <!-- Section Projets Récents -->
-    <section id="projets" class="projets-wrapper py-5 bg-light">
+    <section id="projets" class="projets-wrapper py-5 bg-white">
         <div class="container py-4">
-            <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-5">
-                <div>
-                    <span class="text-primary fw-bold text-uppercase">Réalisations</span>
-                    <h2 class="display-5 fw-bold mt-1">Projets Récents</h2>
-                </div>
+            <div class="text-center mb-5">
+                <span class="badge text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm" style="background-color: #002ba7 !important;">
+                    Réalisations
+                </span>
+                <h2 class="display-5 fw-bold mt-2 text-dark">Projets Récents</h2>
+                <p class="text-muted fs-5 mx-auto" style="max-width: 600px;">
+                    Un aperçu de mes dernières applications web et interfaces interactives.
+                </p>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-4 align-items-stretch">
                 {% if projets is defined and projets|length > 0 %}
                     {% for projet in projets %}
                         <div class="col-md-6 col-lg-4">
-                            <div class="card h-100 border-0 shadow-sm rounded-4 overflow-hidden position-relative">
-                                <a href="{{ path('project_show', {id: projet.id}) }}">
-                                    {% if projet.image and projet.image != 'default-project.jpg' %}
-                                        <img src="{{ asset('uploads/projets/' ~ projet.image) }}" class="card-img-top" alt="{{ projet.title }}" style="height: 220px; object-fit: cover;">
-                                    {% else %}
-                                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?q=80&w=800&auto=format&fit=crop" class="card-img-top" alt="Projet" style="height: 220px; object-fit: cover;">
-                                    {% endif %}
-                                </a>
-                                <div class="card-body p-4">
-                                    <h4 class="card-title fw-bold mb-2">
-                                        <a href="{{ path('project_show', {id: projet.id}) }}" class="text-dark text-decoration-none">
-                                            {{ projet.title }}
-                                        </a>
-                                    </h4>
-                                    <p class="card-text text-muted">{{ projet.description|slice(0, 100) }}...</p>
+                            <div class="card h-100 border-0 rounded-4 p-4 d-flex flex-column justify-content-between shadow-sm hover-shadow-lg expertise-card-blue">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="badge bg-white text-primary px-3 py-1 rounded-pill small fw-bold text-uppercase shadow-sm">
+                                            {{ projet.technologies ? (projet.technologies|split(',')[0]) : 'WEB APP' }}
+                                        </span>
+                                    </div>
+
+                                    <h3 class="h3 fw-bold mb-3 lh-sm text-dark" style="font-size: 1.65rem;">
+                                        {{ projet.title }}
+                                    </h3>
+
+                                    <p class="text-secondary small lh-base mb-4 fs-6">
+                                        {{ projet.description|striptags|slice(0, 130) }}...
+                                    </p>
                                 </div>
-                                <div class="card-footer bg-transparent border-0 p-4 pt-0">
-                                    <a href="{{ path('project_show', {id: projet.id}) }}" class="btn btn-sm btn-outline-primary fw-bold">
-                                        Voir le projet <i class="bi bi-arrow-right ms-1"></i>
+
+                                <div class="pt-2 mt-auto">
+                                    <a href="{{ path('project_show', {id: projet.id}) }}" class="btn btn-primary w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 border-0" style="background-color: #002ba7 !important;">
+                                         Voir le projet <i class="bi bi-arrow-right"></i>
                                     </a>
                                 </div>
                             </div>
@@ -127,42 +151,44 @@
         </div>
     </section>
 
-    <!-- Section Veille Technologique Dynamique -->
-    <section id="veille-technologique" class="py-5 bg-white">
+    <!-- Section Veille Technologique -->
+    <section id="veille-technologique" class="py-5 bg-light">
         <div class="container py-4">
             <div class="text-center mb-5">
-                <span class="text-primary fw-bold text-uppercase tracking-wider">Apprentissage continu</span>
-                <h2 class="display-5 fw-bold mt-2">Ma Veille Technologique</h2>
+                <span class="badge text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm" style="background-color: #00c853 !important;">
+                    Apprentissage continu
+                </span>
+                <h2 class="display-5 fw-bold mt-2 text-dark">Ma Veille Technologique</h2>
                 <p class="text-muted fs-5 mx-auto" style="max-width: 700px;">
-                    Une sélection des dernières actualités, ressources et innovations techniques que je consulte et partage au quotidien.
+                    Une sélection des dernières actualités, ressources et innovations techniques que je consulte au quotidien.
                 </p>
             </div>
 
-            <div class="row g-4">
+            <div class="row g-4 align-items-stretch">
                 {% if veilles is defined and veilles|length > 0 %}
                     {% for veille in veilles %}
                         <div class="col-md-6 col-lg-4">
-                            <div class="card border-0 shadow-lg rounded-4 h-100 bg-white p-4 d-flex flex-column">
-                                <div class="card-body p-0 d-flex flex-column h-100">
-                                    <h3 class="h5 fw-bold text-dark mb-2">
-                                        <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="text-decoration-none text-dark hover-primary">
-                                            {{ veille.title }}
-                                        </a>
-                                    </h3>
-                                    
-                                    <div class="text-muted small mb-4 flex-grow-1">
-                                        {{ veille.content|striptags|slice(0, 120) }}...
-                                    </div>
-                                    
-                                    <div class="mt-auto pt-3 border-top d-flex justify-content-between align-items-center">
-                                        <span class="text-muted small">
-                                            <i class="bi bi-calendar3 me-1"></i> {{ veille.createdAt ? veille.createdAt|date('d/m/Y') : '' }}
+                            <div class="card h-100 border-0 rounded-4 p-4 d-flex flex-column justify-content-between shadow-sm hover-shadow-lg expertise-card-green">
+                                <div>
+                                    <div class="d-flex align-items-center justify-content-between mb-3">
+                                        <span class="badge bg-white text-success px-3 py-1 rounded-pill small fw-bold shadow-sm">
+                                            <i class="bi bi-calendar3 me-1"></i> {{ veille.createdAt ? veille.createdAt|date('d/m/Y') : 'Récents' }}
                                         </span>
-                                        
-                                        <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="btn btn-sm btn-outline-success fw-bold px-3 py-1 rounded-3">
-                                            Lire <i class="bi bi-arrow-right ms-1"></i>
-                                        </a>
                                     </div>
+
+                                    <h3 class="h4 fw-bold mb-3 lh-sm text-dark">
+                                        {{ veille.title }}
+                                    </h3>
+
+                                    <p class="text-secondary small lh-base mb-4 fs-6">
+                                        {{ veille.content|striptags|slice(0, 120) }}...
+                                    </p>
+                                </div>
+
+                                <div class="pt-2 mt-auto">
+                                    <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="btn text-white w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 border-0" style="background-color: #00c853 !important;">
+                                         Lire l'article <i class="bi bi-arrow-right"></i>
+                                    </a>
                                 </div>
                             </div>
                         </div>
@@ -175,7 +201,7 @@
             </div>
 
             <div class="text-center mt-5">
-                <a href="{{ path('app_veille') }}" class="btn btn-success fw-bold px-4 py-2 rounded-pill shadow-sm">
+                <a href="{{ path('app_veille') }}" class="btn btn-outline-dark fw-bold px-4 py-2 rounded-pill shadow-sm">
                     Voir toute la veille technologique <i class="bi bi-arrow-right ms-1"></i>
                 </a>
             </div>
