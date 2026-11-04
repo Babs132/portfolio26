@@ -2,6 +2,9 @@
 
 {% block title %}Nouveau Projet - Administration{% endblock %}
 
+{# Application du thème de collection personnalisé #}
+{% form_theme form 'admin/project/_collection.html.twig' %}
+
 {% block body %}
 <div class="container-fluid py-4 px-4">
     <div class="mb-4">

@@ -3,10 +3,15 @@
 namespace App\Entity;
 
 use App\Repository\ProjectRepository;
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\HttpFoundation\File\File;
+use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: ProjectRepository::class)]
+#[Vich\Uploadable]
 class Project
 {
     #[ORM\Id]
@@ -24,10 +29,31 @@ class Project
     private ?string $technologies = null;
 
     #[ORM\Column(length: 255, nullable: true)]
-    private ?string $image = null;
+    private ?string $coverImage = null;
 
     #[ORM\Column(length: 255)]
     private ?string $projectUrl = null;
+
+    /**
+     * @var Collection<int, Media>
+     */
+    #[ORM\OneToMany(targetEntity: Media::class, mappedBy: 'project', orphanRemoval: true, cascade: ['persist', 'remove'])]
+    private Collection $medias;
+
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $videoName = null;
+
+    // Champ virtuel (non stocké en BDD) pour gérer l'upload de la vidéo via VichUploader
+    #[Vich\UploadableField(mapping: 'project_video', fileNameProperty: 'videoName')]
+    private ?File $videoFile = null;
+
+    #[ORM\Column(type: Types::DATETIME_MUTABLE, nullable: true)]
+    private ?\DateTimeInterface $updatedAt = null;
+
+    public function __construct()
+    {
+        $this->medias = new ArrayCollection();
+    }
 
     public function getId(): ?int
     {
@@ -42,7 +68,6 @@ class Project
     public function setTitle(string $title): static
     {
         $this->title = $title;
-
         return $this;
     }
 
@@ -54,7 +79,6 @@ class Project
     public function setDescription(string $description): static
     {
         $this->description = $description;
-
         return $this;
     }
 
@@ -66,19 +90,17 @@ class Project
     public function setTechnologies(string $technologies): static
     {
         $this->technologies = $technologies;
-
         return $this;
     }
 
-    public function getImage(): ?string
+    public function getCoverImage(): ?string
     {
-        return $this->image;
+        return $this->coverImage;
     }
 
-    public function setImage(?string $image): static
+    public function setCoverImage(?string $coverImage): static
     {
-        $this->image = $image;
-
+        $this->coverImage = $coverImage;
         return $this;
     }
 
@@ -90,7 +112,59 @@ class Project
     public function setProjectUrl(string $projectUrl): static
     {
         $this->projectUrl = $projectUrl;
-
         return $this;
+    }
+
+    /**
+     * @return Collection<int, Media>
+     */
+    public function getMedias(): Collection
+    {
+        return $this->medias;
+    }
+
+    public function addMedia(Media $media): static
+    {
+        if (!$this->medias->contains($media)) {
+            $this->medias->add($media);
+            $media->setProject($this);
+        }
+        return $this;
+    }
+
+    public function removeMedia(Media $media): static
+    {
+        if ($this->medias->removeElement($media)) {
+            if ($media->getProject() === $this) {
+                $media->setProject(null);
+            }
+        }
+        return $this;
+    }
+
+    public function getVideoName(): ?string
+    {
+        return $this->videoName;
+    }
+
+    public function setVideoName(?string $videoName): static
+    {
+        $this->videoName = $videoName;
+        return $this;
+    }
+
+    public function getVideoFile(): ?File
+    {
+        return $this->videoFile;
+    }
+
+    public function setVideoFile(?File $videoFile = null): void
+    {
+        $this->videoFile = $videoFile;
+
+        if (null !== $videoFile) {
+            // Force Doctrine à détecter un changement pour déclencher la mise à jour et l'upload
+            $this->updatedAt = new \DateTimeImmutable();
+        }
     }
 }

@@ -2,6 +2,9 @@
 
 {% block title %}Modifier le Projet - Administration{% endblock %}
 
+{# Application du thème de collection personnalisé #}
+{% form_theme form 'admin/project/_collection.html.twig' %}
+
 {% block body %}
 <div class="container-fluid py-4 px-4">
     <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
@@ -13,7 +16,6 @@
             <p class="text-muted mb-0">Mise à jour de : <strong class="text-dark">{{ project.title }}</strong></p>
         </div>
         
-        {# Formulaire de Suppression sécurisé (CSRF) #}
         <form method="post" action="{{ path('admin_project_delete', {'id': project.id}) }}" onsubmit="return confirm('Êtes-vous sûr de vouloir supprimer définitivement ce projet ?');">
             <input type="hidden" name="_token" value="{{ csrf_token('delete' ~ project.id) }}">
             <button class="btn btn-outline-danger px-3 py-2 rounded-3 fw-medium shadow-sm transition-all">

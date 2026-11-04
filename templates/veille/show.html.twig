@@ -1,55 +1,113 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ veille.title }} - Veille Technologique{% endblock %}
+{% block title %}{{ veille.title }} - BalamaNianthio{% endblock %}
 
 {% block body %}
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-lg-9">
-            
-            <!-- Bouton Retour -->
-            <a href="{{ path('app_veille') }}" class="btn btn-outline-secondary btn-sm rounded-pill mb-4">
-                <i class="bi bi-arrow-left me-1"></i> Retour aux articles
-            </a>
+<section class="py-5 bg-light min-vh-100">
+    <div class="container py-4">
 
-            <!-- En-tête de l'article -->
-            <div class="mb-4">
-                <span class="badge bg-success bg-opacity-10 text-success fw-bold text-uppercase px-3 py-2 rounded-pill mb-3">
-                    Veille Technologique
-                </span>
-                <h1 class="display-5 fw-bold text-dark mt-2 mb-3">{{ veille.title }}</h1>
+        <!-- Fil d'Ariane -->
+        <nav aria-label="breadcrumb" class="mb-4">
+            <ol class="breadcrumb mb-0">
+                <li class="breadcrumb-item"><a href="{{ path('app_home') }}" class="text-decoration-none text-muted">Accueil</a></li>
+                <li class="breadcrumb-item"><a href="{{ path('app_veille') }}" class="text-decoration-none text-muted">Veille</a></li>
+                <li class="breadcrumb-item active fw-semibold text-dark" aria-current="page">{{ veille.title }}</li>
+            </ol>
+        </nav>
+
+        <div class="row g-4">
+            <!-- COLONNE GAUCHE : Contenu principal -->
+            <div class="col-lg-8">
                 
-                <div class="d-flex align-items-center text-muted small border-bottom pb-3">
-                    <span class="me-4">
-                        <i class="bi bi-calendar3 me-1"></i> {{ veille.createdAt ? veille.createdAt|date('d/m/Y à H:i') : '' }}
-                    </span>
-                    {% if veille.sourceUrl %}
-                        <a href="{{ veille.sourceUrl }}" target="_blank" rel="noopener noreferrer" class="text-success fw-bold text-decoration-none">
-                            Source externe <i class="bi bi-box-arrow-up-right ms-1"></i>
-                        </a>
+                <!-- En-tête -->
+                <h1 class="display-5 fw-bold text-dark mb-3">{{ veille.title }}</h1>
+                
+                {% if veille.technologies is defined and veille.technologies %}
+                    <div class="mb-4">
+                        <span class="badge text-white px-3 py-2 rounded-pill fw-bold text-uppercase" style="background-color: #00ca65 !important;">
+                            {{ veille.technologies }}
+                        </span>
+                    </div>
+                {% endif %}
+
+                <!-- Image / Couverture -->
+                <div class="card border-0 rounded-4 shadow-sm overflow-hidden mb-5">
+                    <div class="bg-white px-3 py-2 border-bottom d-flex align-items-center gap-1">
+                        <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #ff5f56;"></span>
+                        <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #ffbd2e;"></span>
+                        <span class="rounded-circle d-inline-block" style="width: 10px; height: 10px; background-color: #27c93f;"></span>
+                    </div>
+                    {% if veille.coverImage is defined and veille.coverImage %}
+                        <img src="{{ asset('uploads/veille/' ~ veille.coverImage) }}" class="img-fluid w-100 object-fit-cover" alt="{{ veille.title }}" style="max-height: 480px;">
+                    {% else %}
+                        <img src="{{ asset('images/default-veille.jpg') }}" class="img-fluid w-100 object-fit-cover" alt="{{ veille.title }}" style="max-height: 480px;">
                     {% endif %}
                 </div>
-            </div>
 
-            <!-- Contenu complet de l'article -->
-            <div class="card border-0 shadow-sm rounded-4 p-4 p-md-5 bg-white mb-5">
-                <div class="article-content fs-5 text-secondary">
-                    {{ veille.content|raw }}
+                <!-- Description / Contenu -->
+                <div class="bg-white rounded-4 p-4 p-md-5 shadow-sm mb-5 border-0">
+                    <h3 class="h4 fw-bold text-dark mb-3">À propos de cet article</h3>
+                    <div class="text-secondary lh-lg fs-6">
+                        {{ veille.description|default(veille.content|default(''))|raw }}
+                    </div>
                 </div>
+
+                <!-- Galerie d'images (si disponible) -->
+                {% if veille.images is defined and veille.images|length > 0 %}
+                    <div class="mb-5">
+                        <h3 class="h4 fw-bold text-dark mb-4">Galerie de captures d'écran</h3>
+                        <div class="row g-3">
+                            {% for image in veille.images %}
+                                <div class="col-md-6">
+                                    <div class="card border-0 rounded-4 shadow-sm overflow-hidden h-100">
+                                        <a href="{{ asset('uploads/veille/' ~ image.filename) }}" target="_blank" class="d-block overflow-hidden">
+                                            <img src="{{ asset('uploads/veille/' ~ image.filename) }}" class="img-fluid w-100 rounded-4 img-hover-zoom" alt="Capture {{ loop.index }}" style="height: 220px; object-fit: cover;">
+                                        </a>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                {% endif %}
+
             </div>
 
-            <!-- Lien vers la source externe (si disponible) -->
-            {% if veille.sourceUrl %}
-                <div class="p-4 rounded-4 bg-light text-center">
-                    <h2 class="h5 fw-bold mb-2">Consulter la ressource d'origine</h2>
-                    <p class="text-muted small mb-3">Retrouvez l'intégralité de la documentation ou du lien original.</p>
-                    <a href="{{ veille.sourceUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-success fw-bold px-4 py-2 rounded-3 shadow-sm">
-                        Ouvrir le lien source <i class="bi bi-box-arrow-up-right ms-1"></i>
+            <!-- COLONNE DROITE : Sidebar Informations -->
+            <div class="col-lg-4">
+                <div class="card border-0 rounded-4 p-4 shadow-sm bg-white sticky-top" style="top: 2rem;">
+                    <h3 class="h5 fw-bold text-dark mb-4">Informations</h3>
+                    
+                    {% if veille.technologies is defined and veille.technologies %}
+                        <div class="mb-4">
+                            <span class="text-muted small d-block mb-1">Technologies :</span>
+                            <p class="fw-bold text-dark mb-0">{{ veille.technologies }}</p>
+                        </div>
+                    {% endif %}
+
+                    {# Vérification universelle de l'URL source de la veille #}
+                    {% set targetUrl = veille.sourceUrl|default(veille.url|default(null)) %}
+                    {% if targetUrl %}
+                        <a href="{{ targetUrl }}" target="_blank" rel="noopener noreferrer" class="btn text-white w-100 py-3 rounded-3 fw-bold shadow-sm d-flex align-items-center justify-content-center gap-2 mb-3 border-0" style="background-color: #002ba7 !important;">
+                            Consulter la source <i class="bi bi-box-arrow-up-right"></i>
+                        </a>
+                    {% endif %}
+
+                    <a href="{{ path('app_veille') }}" class="btn btn-outline-dark w-100 py-3 rounded-3 fw-semibold shadow-sm text-center">
+                        <i class="bi bi-arrow-left me-2"></i>Retour à la veille
                     </a>
                 </div>
-            {% endif %}
-
+            </div>
         </div>
+
     </div>
-</div>
+</section>
+
+<style>
+    .img-hover-zoom {
+        transition: transform 0.3s ease;
+    }
+    .img-hover-zoom:hover {
+        transform: scale(1.03);
+    }
+</style>
 {% endblock %}

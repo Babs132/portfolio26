@@ -21,7 +21,7 @@ class ContactType extends AbstractType
                 'label' => 'Votre Nom',
                 'attr' => [
                     'class' => 'form-control rounded-3 py-3',
-                    'placeholder' => 'Ex: Jean Dupont'
+                    'placeholder' => 'Veuillez entrer votre nom complet'
                 ],
                 'constraints' => [
                     new NotBlank(message: 'Veuillez entrer votre nom.')
@@ -31,7 +31,7 @@ class ContactType extends AbstractType
                 'label' => 'Votre Adresse Email',
                 'attr' => [
                     'class' => 'form-control rounded-3 py-3',
-                    'placeholder' => 'Ex: jean.dupont@exemple.com'
+                    'placeholder' => 'Veuillez entrer votre adresse email'
                 ],
                 'constraints' => [
                     new NotBlank(message: 'Veuillez entrer votre email.'),

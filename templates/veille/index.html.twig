@@ -17,9 +17,10 @@
             </p>
         </div>
 
-        <!-- Liste des veilles (Style Smashing avec Vert #00c853) -->
+        <!-- Liste des veilles -->
         <div class="row g-4 align-items-stretch">
             {% for veille in veilles %}
+                {% set targetUrl = veille.sourceUrl|default(veille.url|default(null)) %}
                 <div class="col-md-6 col-lg-4">
                     <div class="card h-100 border-0 rounded-4 p-4 d-flex flex-column justify-content-between shadow-sm hover-shadow-lg expertise-card-green">
                         <div>
@@ -35,17 +36,23 @@
                                 {{ veille.title }}
                             </h3>
 
-                            <!-- Extrait du contenu nettoyé du HTML -->
+                            <!-- Extrait du contenu -->
                             <p class="text-secondary small lh-base mb-4 fs-6">
-                                {{ veille.content|striptags|slice(0, 120) }}...
+                                {{ veille.description|default(veille.content|default(''))|striptags|slice(0, 120) }}...
                             </p>
                         </div>
 
-                        <!-- Bouton Massif Plein Vert Émeraude -->
-                        <div class="pt-2 mt-auto">
-                            <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="btn text-white w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 border-0" style="background-color: #00c853 !important;">
-                                Lire l'article <i class="bi bi-arrow-right"></i>
+                        <!-- Boutons d'action -->
+                        <div class="pt-2 mt-auto d-flex flex-column gap-2">
+                            <a href="{{ path('app_veille_show', {'slug': veille.id}) }}" class="btn text-white w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 border-0" style="background-color: #00c853 !important;">
+                                Lire les détails <i class="bi bi-arrow-right"></i>
                             </a>
+                            
+                            {% if targetUrl %}
+                                <a href="{{ targetUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline-success w-100 py-2 rounded-3 fw-semibold text-center d-flex align-items-center justify-content-center gap-2">
+                                    Lien source <i class="bi bi-box-arrow-up-right"></i>
+                                </a>
+                            {% endif %}
                         </div>
                     </div>
                 </div>
@@ -58,10 +65,9 @@
             {% endfor %}
         </div>
 
-        <!-- Bouton Retour -->
         <div class="text-center mt-5">
-            <a href="{{ path('app_home') }}" class="btn btn-outline-dark rounded-pill px-4 py-2 fw-semibold shadow-sm">
-                <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
+            <a href="{{ path('app_home') }}#projets" class="btn btn-outline-dark rounded-3 px-4 py-3 fw-semibold shadow-sm">
+                <i class="bi bi-arrow-left me-2"></i>Retour aux projets
             </a>
         </div>
 

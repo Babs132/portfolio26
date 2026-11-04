@@ -28,7 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
         svgElement.style.transformOrigin = 'center center';
         svgElement.style.transition = 'filter 0.3s ease';
 
-        // Boucle d'animation fluide et autonome
         function loop() {
             const speed = isHovered ? 1.2 : 0.4;
             baseRotation = (baseRotation + speed) % 360;
@@ -88,7 +87,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // ==========================================
-    // 3. Animations d'Entrée du Hero Header
+    // 3. Animations d'Entrée du Hero Header (Corrigé)
     // ==========================================
     const heroTitle = document.querySelector('.hero h2');
     const heroMainHeading = document.querySelector('.hero h1');
@@ -106,7 +105,7 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // ==========================================
-    // 4. Scroll Observer pour les cartes et conteneurs
+    // 4. Scroll Observer pour les cartes
     // ==========================================
     const animatedItems = document.querySelectorAll(
         'section .text-center, #services .card, #projets .card, #veille-technologique .card'
@@ -161,14 +160,42 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    const buttons = document.querySelectorAll('.btn-success, .btn-primary, .btn-outline-light, .btn-outline-primary');
-    buttons.forEach(btn => {
-        btn.style.transition = 'transform 0.2s ease';
-        btn.addEventListener('mouseenter', () => {
-            btn.style.transform = 'scale(1.05)';
+    // ==========================================
+    // 6. Gestion dynamique de la Collection Galerie (Médias)
+    // ==========================================
+    const addMediaBtn = document.getElementById('add-media');
+    const mediasContainer = document.getElementById('project_medias');
+    const counterInput = document.getElementById('widgets-counter');
+
+    if (addMediaBtn && mediasContainer && counterInput) {
+        let index = parseInt(counterInput.value) || 0;
+
+        addMediaBtn.addEventListener('click', () => {
+            const prototype = mediasContainer.dataset.prototype;
+            const newForm = prototype.replace(/__name__/g, index);
+            
+            mediasContainer.insertAdjacentHTML('beforeend', newForm);
+            counterInput.value = index + 1;
+            index++;
+            
+            attachDeleteButtons();
         });
-        btn.addEventListener('mouseleave', () => {
-            btn.style.transform = 'scale(1)';
-        });
-    });
+
+        function attachDeleteButtons() {
+            document.querySelectorAll('[data-action="delete"]').forEach(button => {
+                button.removeEventListener('click', handleDelete);
+                button.addEventListener('click', handleDelete);
+            });
+        }
+
+        function handleDelete() {
+            const targetId = this.dataset.target;
+            const targetBlock = document.querySelector(targetId);
+            if (targetBlock) {
+                targetBlock.remove();
+            }
+        }
+
+        attachDeleteButtons();
+    }
 });

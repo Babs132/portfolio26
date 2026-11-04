@@ -1,38 +1,99 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil - BalamaNianthio | Développeur Web & UI/UX Designer{% endblock %}
+{% block title %}Accueil - BalamaNianthio | Développeur Web &amp; UI/UX Designer{% endblock %}
 
 {% block body %}
-    <!-- Hero Section avec SVG en Arrière-Plan -->
+    <!-- Hero Section avec Carrousel d'Images intégré en bas -->
     <header class="hero text-white py-5 position-relative overflow-hidden" style="background-color: #002ba7 !important; min-height: 85vh; display: flex; align-items: center;">
         
-        <!-- Animation SVG -->
-        <div class="position-absolute h-100 d-none d-lg-flex justify-content-end align-items-center opacity-45" style="top: 0; right: 3%; width: 35%; max-width: 380px; z-index: 0; pointer-events: none;">
-            <div class="svg-rotate-wrapper d-flex justify-content-end align-items-center w-100">
-                <svg xmlns="http://www.w3.org/2000/svg" id="interactive-globe" class="animated-hero-svg img-fluid text-success" width="1em" height="1em" viewBox="0 0 24 24" style="width: 320px; height: 320px; max-width: 100%; overflow: visible;">
-                    <path d="M0 0h24v24H0z" fill="none" />
-                    <path class="shape" fill="currentColor" d="M12.118 5.466a2.3 2.3 0 0 0-.623.08c-.278.067-.702.332-.953.583c-.41.423-.49.609-.662 1.469c-.08.423.41 1.43.847 1.734c.45.317 1.085.502 2.065.608c1.429.16 1.84.636 1.84 2.197c0 1.377-.385 1.747-1.96 1.906c-1.707.172-2.58.834-2.765 2.117c-.106.781.41 1.76 1.125 2.091c1.627.768 3.15-.198 3.467-2.196c.211-1.284.622-1.642 1.998-1.747c1.588-.133 2.409-.675 2.713-1.787c.278-1.02-.304-2.157-1.297-2.554c-.264-.106-.873-.238-1.35-.291c-1.495-.16-1.879-.424-2.038-1.39-.225-1.337-.317-1.562-.794-2.09a2.17 2.17 0 0 0-1.613-.73m-4.785 4.36a2.2 2.2 0 0 0-.497.048c-1.469.318-2.17 2.051-1.35 3.295c1.178 1.774 3.944.953 3.97-1.177c.012-1.193-.98-2.143-2.123-2.166M2.089 14.19a2.2 2.2 0 0 0-.427.052c-2.158.476-2.237 3.626-.106 4.182c.53.145.582.145 1.111.013c1.191-.318 1.866-1.456 1.549-2.607c-.278-1.02-1.144-1.664-2.127-1.64m19.824.008c-.233.002-.477.058-.784.162c-1.39.477-1.866 2.092-.98 3.336c.557.794 1.96 1.058 2.82.516c1.416-.874 1.363-3.057-.093-3.746c-.38-.186-.663-.271-.963-.268" />
-                </svg>
-            </div>
-        </div>
-
-        <!-- Contenu Premier Plan avec Animations Intégrées -->
-        <div class="container-fluid px-4 px-md-5 py-5 position-relative" style="z-index: 2;">
-            <div class="row">
-                <div class="col-lg-8 text-start">
-                    <h1 class="fw-bold text-white mb-4 lh-sm hero-title-animated" style="font-size: clamp(3rem, 6vw, 5.5rem) !important; font-weight: 800 !important;">
-                        Développement Web <span class="text-accent-glow">&amp; UI/UX Design</span>
+        <div class="container py-4 position-relative" style="z-index: 2;">
+            <div class="row justify-content-center g-5">
+                
+                <!-- Colonne Centrale / Haut : Titre & Accroche Premium -->
+                <div class="col-lg-10 text-center mb-4">
+                    <h1 class="fw-bold text-white mb-4 lh-sm hero-title-animated mx-auto" style="font-size: clamp(2.5rem, 4.5vw, 4rem) !important; font-weight: 800 !important; max-width: 900px;">
+                        Votre vision, sculptée en code et en design.
                     </h1>
 
-                    <p class="text-white-50 mb-0 lh-base hero-subtitle-animated" style="max-width: 780px; font-size: clamp(1.3rem, 2.5vw, 1.8rem) !important;">
-                        Conception d'<strong class="text-white highlight-word">interfaces modernes</strong> &amp; d'<strong class="text-white highlight-word">architectures sur-mesure</strong> (Symfony, PHP, JavaScript).
+                    <p class="text-white-50 mb-4 lh-base hero-subtitle-animated mx-auto" style="font-size: clamp(1.1rem, 1.8vw, 1.35rem) !important; max-width: 750px;">
+                        De l'expérience visuelle immersive au développement back-end haute performance (Symfony, PHP), je transforme vos concepts en plateformes uniques qui marquent les esprits.
                     </p>
+
+                    <div class="d-flex flex-wrap justify-content-center gap-3">
+                        <a href="#projets" class="btn btn-light text-primary fw-bold px-4 py-3 rounded-3 shadow-sm border-0" style="color: #002ba7 !important;">
+                            Explorer les réalisations <i class="bi bi-arrow-down ms-1"></i>
+                        </a>
+                        <a href="{{ path('app_contact') }}" class="btn btn-outline-light fw-semibold px-4 py-3 rounded-3">
+                            Me contacter
+                        </a>
+                    </div>
                 </div>
+
+                <!-- Colonne Bas : Carrousel d'Images Showcase positionné en dessous -->
+                <div class="col-lg-10">
+                    <div id="carouselHeroShowcase" class="carousel slide carousel-fade rounded-4 overflow-hidden shadow-lg border border-white border-opacity-10" data-bs-ride="carousel">
+                        {% if carouselProjects is defined and carouselProjects|length > 0 %}
+                            <div class="carousel-indicators" style="z-index: 10;">
+                                {% for project in carouselProjects %}
+                                    <button type="button" data-bs-target="#carouselHeroShowcase" data-bs-slide-to="{{ loop.index0 }}" {% if loop.first %}class="active" aria-current="true"{% endif %} aria-label="Slide {{ loop.index }}"></button>
+                                {% endfor %}
+                            </div>
+
+                            <div class="carousel-inner">
+                                {% for project in carouselProjects %}
+                                    <div class="carousel-item {% if loop.first %}active{% endif %}">
+                                        <div class="w-100 bg-black position-relative" style="height: 420px;">
+                                            {% if project.coverImage %}
+                                                <img src="{{ asset('uploads/covers/' ~ project.coverImage) }}" class="w-100 h-100 object-fit-cover" alt="{{ project.title }}">
+                                            {% else %}
+                                                <img src="{{ asset('images/default-project.jpg') }}" class="w-100 h-100 object-fit-cover" alt="{{ project.title }}">
+                                            {% endif %}
+                                        </div>
+                                        
+                                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 p-3 shadow border border-secondary border-opacity-25" style="bottom: 2rem; left: 8%; right: 8%; z-index: 5;">
+                                            <h3 class="h5 fw-bold text-white mb-1">
+                                                {{ project.title }}
+                                            </h3>
+                                            <p class="text-light mb-2 text-truncate" style="font-size: 0.85rem;">
+                                                {{ project.technologies }}
+                                            </p>
+                                            <a href="{{ path('project_show', {id: project.id}) }}" class="btn btn-outline-light btn-sm rounded-3 px-3 py-1 fw-semibold shadow-sm">
+                                                Découvrir le projet <i class="bi bi-arrow-right ms-1"></i>
+                                            </a>
+                                        </div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+
+                            {% if carouselProjects|length > 1 %}
+                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselHeroShowcase" data-bs-slide="prev" style="z-index: 10;">
+                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Précédent</span>
+                                </button>
+                                <button class="carousel-control-next" type="button" data-bs-target="#carouselHeroShowcase" data-bs-slide="next" style="z-index: 10;">
+                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                                    <span class="visually-hidden">Suivant</span>
+                                </button>
+                            {% endif %}
+                        {% else %}
+                            <div class="carousel-inner">
+                                <div class="carousel-item active">
+                                    <div class="w-100 bg-white bg-opacity-10 d-flex flex-column align-items-center justify-content-center text-white p-5 rounded-4" style="height: 420px;">
+                                        <i class="bi bi-images display-3 text-white opacity-50 mb-3"></i>
+                                        <h3 class="h5 fw-bold mb-1">Aucun projet en avant-première</h3>
+                                        <p class="text-white-50 small mb-0 text-center">Ajoutez des visuels de projets dans votre espace administration.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        {% endif %}
+                    </div>
+                </div>
+
             </div>
         </div>
     </header>
 
-    <!-- Section Services / Domaines d'Expertise (Style Smashing avec Badge Flottant) -->
+    <!-- Section Services / Domaines d'Expertise -->
     <section id="services" class="py-5 bg-light position-relative overflow-hidden">
         <div class="container py-5">
             <div class="text-center mb-5">
@@ -63,10 +124,9 @@
                         <div class="col-md-6 col-lg-4 smashing-card-wrapper">
                             <div class="card h-100 border-0 rounded-4 p-4 text-center d-flex flex-column justify-content-between shadow-sm hover-shadow-lg smashing-card {{ cardTheme }}">
                                 
-                                <!-- Badge / Avatar Circulaire Flottant -->
                                 <div class="smashing-avatar-badge">
                                     {% if service.image %}
-                                        <img src="{{ asset('uploads/projets/' ~ service.image) }}" alt="{{ service.title }}" class="w-100 h-100 rounded-circle object-fit-cover">
+                                        <img src="{{ asset('uploads/covers/' ~ service.image) }}" alt="{{ service.title }}" class="w-100 h-100 rounded-circle object-fit-cover">
                                     {% else %}
                                         {% set iconName = service.icon ? (service.icon starts with 'bi-' ? service.icon : 'bi-' ~ service.icon) : 'bi-code-square' %}
                                         <i class="bi {{ iconName }} fs-2" style="color: {{ iconColor }};"></i>
@@ -186,7 +246,7 @@
                                 </div>
 
                                 <div class="pt-2 mt-auto">
-                                    <a href="{{ path('app_veille_show', {'slug': veille.slug matches '/^https?:\\/\\//' ? veille.id : veille.slug}) }}" class="btn text-white w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 border-0" style="background-color: #00c853 !important;">
+                                    <a href="{{ path('app_veille_show', {'slug': veille.id}) }}" class="btn text-white w-100 py-3 rounded-3 fw-bold text-center shadow-sm d-flex align-items-center justify-content-center gap-2 border-0" style="background-color: #00c853 !important;">
                                          Lire l'article <i class="bi bi-arrow-right"></i>
                                     </a>
                                 </div>
@@ -201,8 +261,8 @@
             </div>
 
             <div class="text-center mt-5">
-                <a href="{{ path('app_veille') }}" class="btn btn-outline-dark fw-bold px-4 py-2 rounded-pill shadow-sm">
-                    Voir toute la veille technologique <i class="bi bi-arrow-right ms-1"></i>
+                <a href="{{ path('app_home') }}#projets" class="btn btn-outline-dark rounded-3 px-4 py-3 fw-semibold shadow-sm">
+                    <i class="bi bi-arrow-left me-2"></i>Retour aux projets
                 </a>
             </div>
         </div>
