@@ -8,6 +8,7 @@ use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: ProjectRepository::class)]
@@ -20,18 +21,27 @@ class Project
     private ?int $id = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Le titre du projet est obligatoire.')]
+    #[Assert\Length(
+        max: 255,
+        maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères.'
+    )]
     private ?string $title = null;
 
     #[ORM\Column(type: Types::TEXT)]
+    #[Assert\NotBlank(message: 'La description du projet est obligatoire.')]
     private ?string $description = null;
 
     #[ORM\Column(length: 255)]
+    #[Assert\NotBlank(message: 'Les technologies sont obligatoires.')]
+    #[Assert\Length(max: 255)]
     private ?string $technologies = null;
 
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $coverImage = null;
 
-    #[ORM\Column(length: 255)]
+    #[ORM\Column(length: 255, nullable: true)]
+    #[Assert\Url(message: 'Veuillez saisir une URL valide (ex. https://...).')]
     private ?string $projectUrl = null;
 
     /**
@@ -65,7 +75,7 @@ class Project
         return $this->title;
     }
 
-    public function setTitle(string $title): static
+    public function setTitle(?string $title): static
     {
         $this->title = $title;
         return $this;
@@ -76,7 +86,7 @@ class Project
         return $this->description;
     }
 
-    public function setDescription(string $description): static
+    public function setDescription(?string $description): static
     {
         $this->description = $description;
         return $this;
@@ -87,7 +97,7 @@ class Project
         return $this->technologies;
     }
 
-    public function setTechnologies(string $technologies): static
+    public function setTechnologies(?string $technologies): static
     {
         $this->technologies = $technologies;
         return $this;
@@ -109,7 +119,7 @@ class Project
         return $this->projectUrl;
     }
 
-    public function setProjectUrl(string $projectUrl): static
+    public function setProjectUrl(?string $projectUrl): static
     {
         $this->projectUrl = $projectUrl;
         return $this;
@@ -166,5 +176,16 @@ class Project
             // Force Doctrine à détecter un changement pour déclencher la mise à jour et l'upload
             $this->updatedAt = new \DateTimeImmutable();
         }
+    }
+
+    public function getUpdatedAt(): ?\DateTimeInterface
+    {
+        return $this->updatedAt;
+    }
+
+    public function setUpdatedAt(?\DateTimeInterface $updatedAt): static
+    {
+        $this->updatedAt = $updatedAt;
+        return $this;
     }
 }

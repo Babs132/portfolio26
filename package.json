@@ -6,11 +6,15 @@
     "dev-server": "encore dev-server",
     "dev": "encore dev",
     "watch": "encore dev --watch",
-    "build": "encore production --build"
+    "build": "encore production"
   },
   "devDependencies": {
     "@symfony/webpack-encore": "^5.0.0",
     "webpack": "^5.0.0",
     "webpack-cli": "^5.0.0"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "core-js": "^3.51.0"
   }
 }

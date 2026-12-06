@@ -7,6 +7,7 @@ use EasyCorp\Bundle\EasyAdminBundle\Controller\AbstractCrudController;
 use EasyCorp\Bundle\EasyAdminBundle\Field\ImageField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextEditorField;
 use EasyCorp\Bundle\EasyAdminBundle\Field\TextField;
+use EasyCorp\Bundle\EasyAdminBundle\Field\UrlField;
 
 class ProjectCrudController extends AbstractCrudController
 {
@@ -21,6 +22,8 @@ class ProjectCrudController extends AbstractCrudController
             TextField::new('title', 'Titre du projet'),
             TextField::new('technologies', 'Technologies'),
             TextEditorField::new('description', 'Description'),
+            UrlField::new('projectUrl', 'Lien du projet')
+                ->setRequired(false),
             // Remplacement de 'image' par 'coverImage' pour correspondre à l'entité
             ImageField::new('coverImage', 'Image du projet')
                 ->setBasePath('uploads/projets')

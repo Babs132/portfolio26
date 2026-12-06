@@ -1,12 +1,10 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}{{ project.title }}
-    | Détail du Projet{% endblock %}
+{% block title %}{{ project.title }} | Détail du Projet{% endblock %}
 
 {% block body %}
     <section class="py-5 bg-light min-vh-100">
-        <div
-            class="container py-4">
+        <div class="container py-4">
 
             <!-- Fil d'Ariane -->
             <nav aria-label="breadcrumb" class="mb-4">
@@ -21,11 +19,9 @@
                 </ol>
             </nav>
 
-            <div
-                class="row g-4">
+            <div class="row g-4">
                 <!-- COLONNE PRINCIPALE -->
-                <div
-                    class="col-lg-8">
+                <div class="col-lg-8">
 
                     <!-- Titre & Badges -->
                     <div class="mb-4">
@@ -51,8 +47,7 @@
                                     <span class="rounded-circle bg-warning opacity-75 d-inline-block" style="width: 10px; height: 10px;"></span>
                                     <span class="rounded-circle bg-success opacity-75 d-inline-block" style="width: 10px; height: 10px;"></span>
                                 </div>
-                                <span class="text-white-50 small ms-3 font-monospace">Démonstration vidéo -
-                                    {{ project.title }}</span>
+                                <span class="text-white-50 small ms-3 font-monospace">Démonstration vidéo - {{ project.title }}</span>
                             </div>
                             <video controls class="w-100 object-fit-cover" style="max-height: 450px;">
                                 <source src="{{ asset('uploads/videos/projects/' ~ project.videoName) }}" type="video/mp4">
@@ -72,7 +67,7 @@
                         </div>
 
                         {% if project.coverImage %}
-                            <img src="{{ asset('uploads/covers/' ~ project.coverImage) }}" class="w-100 h-auto object-fit-cover" alt="{{ project.title }}" style="max-height: 500px;">
+                            <img src="{{ asset('uploads/projets/' ~ project.coverImage) }}" class="w-100 h-auto object-fit-cover" alt="{{ project.title }}" style="max-height: 500px;">
                         {% else %}
                             <div class="p-5 text-center bg-light text-muted py-5 d-flex flex-column align-items-center justify-content-center" style="min-height: 300px;">
                                 <i class="bi bi-window-desktop display-1 text-secondary opacity-50 mb-3"></i>
@@ -92,30 +87,25 @@
                         <div class="mb-5">
                             <h3 class="h4 fw-bold text-dark mb-4">Galerie du projet</h3>
 
-                            <!-- Carousel wrapper -->
                             <div id="projectCarousel" class="carousel slide shadow-sm rounded-4 overflow-hidden" data-bs-ride="carousel">
 
-                                <!-- Indicators -->
                                 <div class="carousel-indicators">
                                     {% for item in project.medias %}
                                         <button type="button" data-bs-target="#projectCarousel" data-bs-slide-to="{{ loop.index0 }}" {% if loop.first %} class="active" aria-current="true" {% endif %} aria-label="Slide {{ loop.index }}"></button>
                                     {% endfor %}
                                 </div>
 
-                                <!-- Inner -->
                                 <div class="carousel-inner">
                                     {% for item in project.medias %}
                                         <div class="carousel-item {% if loop.first %}active{% endif %}">
-                                            <img src="{{ asset('uploads/covers/' ~ item.filename) }}" class="d-block w-100 object-fit-cover" style="height: 450px;" alt="{{ item.caption|default('Capture galerie ' ~ loop.index) }}"/>
+                                            <img src="{{ asset('uploads/projets/' ~ item.filename) }}" class="d-block w-100 object-fit-cover" style="height: 450px;" alt="{{ item.caption|default('Capture galerie ' ~ loop.index) }}"/>
                                             <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-50 rounded-3 p-2">
                                                 <h5 class="h6 mb-0 text-white">{{ item.caption|default(project.title ~ ' - Image ' ~ loop.index) }}</h5>
                                             </div>
                                         </div>
                                     {% endfor %}
                                 </div>
-                                <!-- Inner -->
 
-                                <!-- Controls -->
                                 <button class="carousel-control-prev" type="button" data-bs-target="#projectCarousel" data-bs-slide="prev">
                                     <span class="carousel-control-prev-icon" aria-hidden="true"></span>
                                     <span class="visually-hidden">Previous</span>
@@ -125,8 +115,6 @@
                                     <span class="visually-hidden">Next</span>
                                 </button>
                             </div>
-                            <!-- Carousel wrapper -->
-
                         </div>
                     {% endif %}
 
@@ -145,7 +133,7 @@
                         {% if project.projectUrl %}
                             <div class="mb-4">
                                 <a href="{{ project.projectUrl }}" target="_blank" rel="noopener noreferrer" class="btn text-white w-100 py-3 rounded-3 fw-bold shadow-sm border-0 d-flex align-items-center justify-content-center gap-2" style="background-color: #002ba7 !important;">
-                                    Visit Site
+                                    Visiter le projet
                                     <i class="bi bi-box-arrow-up-right"></i>
                                 </a>
                             </div>

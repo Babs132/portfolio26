@@ -5,7 +5,7 @@
 {% block body %}
 <section class="py-5 bg-light min-vh-100">
     <div class="container py-4">
-        
+
         <!-- En-tête de section -->
         <div class="text-center mb-5">
             <span class="badge text-white px-3 py-2 rounded-pill fw-bold text-uppercase tracking-wider mb-2 shadow-sm" style="background-color: #002ba7 !important;">
@@ -24,10 +24,16 @@
                     <div class="card h-100 border-0 rounded-4 p-4 d-flex flex-column justify-content-between shadow-sm hover-shadow-lg expertise-card-blue">
                         <div>
                             <!-- Badge de technologie principal -->
-                            <div class="d-flex align-items-center justify-content-between mb-3">
+                            <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
                                 <span class="badge bg-white text-primary px-3 py-1 rounded-pill small fw-bold text-uppercase shadow-sm">
-                                    {{ project.technologies ? (project.technologies|split(',')[0]) : 'WEB APP' }}
+                                    {{ project.technologies ? (project.technologies|split(',')[0]|trim) : 'WEB APP' }}
                                 </span>
+
+                                {% if project.projectUrl %}
+                                    <a href="{{ project.projectUrl }}" target="_blank" rel="noopener noreferrer" class="small fw-semibold text-decoration-none text-dark" title="Ouvrir le site en direct">
+                                        Lien <i class="bi bi-box-arrow-up-right"></i>
+                                    </a>
+                                {% endif %}
                             </div>
 
                             <!-- Titre du projet -->
@@ -58,12 +64,12 @@
             {% endfor %}
         </div>
 
-     <!-- Bouton Retour -->
-<div class="text-center mt-5">
-    <a href="{{ path('app_home') }}" class="btn btn-outline-dark rounded-3 px-4 py-3 fw-semibold shadow-sm">
-        <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
-    </a>
-</div>
+        <!-- Bouton Retour -->
+        <div class="text-center mt-5">
+            <a href="{{ path('app_home') }}" class="btn btn-outline-dark rounded-3 px-4 py-3 fw-semibold shadow-sm">
+                <i class="bi bi-arrow-left me-2"></i>Retour à l'accueil
+            </a>
+        </div>
 
     </div>
 </section>
