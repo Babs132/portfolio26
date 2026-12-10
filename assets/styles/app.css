@@ -1,5 +1,32 @@
 /* ==========================================================================
-   Variables Globales & Palette Identitaire - BalamaNianthio
+   Police Rebona
+   ========================================================================== */
+@font-face {
+    font-family: 'Rebona';
+    src: url('/fonts/rebona/Rebona-Regular.woff2') format('woff2');
+    font-weight: 400;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Rebona';
+    src: url('/fonts/rebona/Rebona-Medium.woff2') format('woff2');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'Rebona';
+    src: url('/fonts/rebona/Rebona-Bold.woff2') format('woff2');
+    font-weight: 700;
+    font-style: normal;
+    font-display: swap;
+}
+
+/* ==========================================================================
+   Variables Globales & Palette Identitaire - Digital Galsen
    ========================================================================== */
 :root {
     --primary-color: #002ba7;        /* Bleu Roi Identitaire */
@@ -7,15 +34,40 @@
     --emerald-hover: #00a843;        /* Vert Survol */
     --dark-bg: #0b1120;              /* Sombre/Sidebar */
     --light-bg: #f8f9fa;             /* Fond Clair Général */
+    --font-rebona: 'Rebona', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
 
 /* ==========================================================================
    Base & Typographie
    ========================================================================== */
+html {
+    font-size: 16px;
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+}
+
 body {
     background-color: var(--light-bg);
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-family: var(--font-rebona);
     color: #1e293b;
+    line-height: 1.6;
+}
+
+button,
+input,
+select,
+textarea,
+.btn,
+.form-control,
+.navbar,
+.dropdown-menu {
+    font-family: var(--font-rebona);
 }
 
 /* ==========================================================================
@@ -123,7 +175,7 @@ body {
    ========================================================================== */
 .expertise-card-blue {
     background-color: rgba(0, 43, 167, 0.04) !important;
-    border: 1px solid rgba(0, 43, 167, 0.08) !important;
+    border: 1px solid rgba(0, 43, 167, 0.1) !important;
 }
 
 .expertise-card-blue .expertise-title {
@@ -137,7 +189,7 @@ body {
 
 .expertise-card-green {
     background-color: rgba(0, 200, 83, 0.05) !important;
-    border: 1px solid rgba(0, 200, 83, 0.12) !important;
+    border: 1px solid rgba(0, 200, 83, 0.14) !important;
 }
 
 .expertise-card-green .expertise-title {
@@ -151,7 +203,7 @@ body {
 
 .expertise-card-dark {
     background-color: rgba(11, 17, 32, 0.04) !important;
-    border: 1px solid rgba(11, 17, 32, 0.08) !important;
+    border: 1px solid rgba(11, 17, 32, 0.1) !important;
 }
 
 .expertise-card-dark .expertise-title {
@@ -260,19 +312,38 @@ body {
 }
 
 /* ==========================================================================
-   Animations Navbar - BalamaNianthio
+   Logo DS & Animations Navbar - Digital Galsen
    ========================================================================== */
 .animated-brand {
     display: inline-flex;
     align-items: center;
+    gap: 0.25rem;
     transition: transform 0.3s ease;
 }
 
 .animated-brand .brand-arrow {
     color: var(--emerald-color);
     display: inline-block;
+    font-size: 2rem;
+    line-height: 1;
     transition: transform 0.3s ease;
-    margin-right: 2px;
+}
+
+.logo-ds {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-rebona);
+    font-size: 1.85rem;
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    line-height: 1;
+    padding: 0.25rem 0.65rem;
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    color: #ffffff;
+    transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
 }
 
 .animated-brand:hover {
@@ -280,7 +351,13 @@ body {
 }
 
 .animated-brand:hover .brand-arrow {
-    transform: translateX(-4px) scale(1.2);
+    transform: translateX(-4px) scale(1.15);
+}
+
+.animated-brand:hover .logo-ds {
+    background-color: var(--emerald-color);
+    border-color: var(--emerald-color);
+    color: #ffffff;
 }
 
 .custom-nav-link {
@@ -290,6 +367,7 @@ body {
     padding-bottom: 6px !important;
 }
 
+/* Ligne verte affichée uniquement au survol / focus du lien de menu */
 .custom-nav-link::after {
     content: '';
     position: absolute;
@@ -305,13 +383,13 @@ body {
 }
 
 .custom-nav-link:hover,
-.custom-nav-link.active {
+.custom-nav-link:focus-visible {
     color: #ffffff !important;
     transform: translateY(-1px);
 }
 
 .custom-nav-link:hover::after,
-.custom-nav-link.active::after {
+.custom-nav-link:focus-visible::after {
     transform: scaleX(1);
     transform-origin: left;
 }
@@ -371,6 +449,8 @@ body {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    border: none !important;
+    box-shadow: none !important;
 }
 
 .toggler-bar {
@@ -393,4 +473,175 @@ body {
 
 .custom-toggler[aria-expanded="true"] .toggler-bar:nth-child(3) {
     transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* ==========================================================================
+   Optimisation Mobile & iPhone (iOS Safari) - Ergonomie & Lisibilité
+   ========================================================================== */
+@media (max-width: 767.98px) {
+    .animated-brand .brand-arrow {
+        font-size: 1.55rem;
+    }
+
+    .logo-ds {
+        font-size: 1.45rem;
+        padding: 0.22rem 0.55rem;
+    }
+
+    .custom-nav-link::after {
+        display: none;
+    }
+
+    .container {
+        padding-left: 1.15rem !important;
+        padding-right: 1.15rem !important;
+    }
+
+    section.py-5,
+    header.py-5 {
+        padding-top: 2.75rem !important;
+        padding-bottom: 2.75rem !important;
+    }
+
+    section .container.py-5,
+    section .container.py-4,
+    header .container.py-4 {
+        padding-top: 0.75rem !important;
+        padding-bottom: 0.75rem !important;
+    }
+
+    .hero {
+        min-height: 72svh !important;
+        text-align: left;
+    }
+
+    .hero .col-lg-10 {
+        text-align: left !important;
+    }
+
+    .hero-title-animated {
+        font-size: 2rem !important;
+        line-height: 1.2 !important;
+        margin-bottom: 1rem !important;
+    }
+
+    .hero-subtitle-animated {
+        font-size: 1rem !important;
+        line-height: 1.55 !important;
+        color: rgba(255, 255, 255, 0.85) !important;
+        margin-bottom: 1.5rem !important;
+    }
+
+    .hero .d-flex.flex-wrap {
+        flex-direction: column;
+        width: 100%;
+        gap: 0.75rem !important;
+    }
+
+    .hero .d-flex.flex-wrap .btn {
+        width: 100%;
+        min-height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1rem;
+    }
+
+    h2.display-5 {
+        font-size: 1.75rem !important;
+        line-height: 1.25;
+    }
+
+    section .text-muted.fs-5 {
+        font-size: 0.98rem !important;
+        line-height: 1.5;
+    }
+
+    .smashing-card-wrapper {
+        margin-top: 32px;
+    }
+
+    .smashing-avatar-badge {
+        width: 68px;
+        height: 68px;
+        top: -34px;
+    }
+
+    .smashing-card {
+        padding-top: 44px !important;
+    }
+
+    .card {
+        padding: 1.35rem !important;
+        border-radius: 1rem !important;
+    }
+
+    .expertise-title,
+    #projets h3.h3 {
+        font-size: 1.35rem !important;
+    }
+
+    .expertise-btn,
+    #projets .btn,
+    #veille-technologique .btn {
+        min-height: 46px;
+        font-size: 0.95rem;
+    }
+
+    .hover-shadow-lg:hover {
+        transform: none !important;
+    }
+
+    .navbar-collapse {
+        margin-top: 0.85rem;
+        padding: 1rem;
+        background-color: rgba(11, 17, 32, 0.96);
+        border-radius: 14px;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        box-shadow: 0 12px 28px rgba(0, 0, 0, 0.25);
+    }
+
+    .custom-nav-link {
+        padding: 0.65rem 0.5rem !important;
+        font-size: 1.05rem;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .animated-dropdown {
+        display: none;
+        opacity: 1;
+        visibility: visible;
+        transform: none;
+        background-color: rgba(255, 255, 255, 0.06);
+        border: none;
+        margin-top: 0.35rem;
+    }
+
+    .dropdown.show .animated-dropdown {
+        display: block;
+    }
+
+    .animated-dropdown .dropdown-item {
+        color: #ffffff !important;
+        padding: 0.65rem 1rem;
+    }
+
+    .animated-btn-contact,
+    .animated-btn-login {
+        width: 100%;
+        min-height: 46px;
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    input,
+    select,
+    textarea,
+    .form-control,
+    .form-select {
+        font-size: 16px !important;
+        min-height: 46px;
+    }
 }

@@ -1,34 +1,47 @@
-<nav class="navbar navbar-expand-lg py-3 shadow-sm" style="background-color: #002ba7 !important;" data-bs-theme="dark">
+{% set currentRoute = app.request.attributes.get('_route') %}
+
+<nav class="navbar navbar-expand-lg py-3 shadow-sm sticky-top" style="background-color: #002ba7 !important;" data-bs-theme="dark">
     <div class="container-fluid px-3 px-lg-5">
         
-        <!-- Logo -->
-        <a class="navbar-brand fw-bold fs-4 text-white me-auto me-lg-0" href="{{ path('app_home') }}">
-            &rsaquo;BALAMANIANTHIO
+        <!-- Logo DS (Digital Galsen) -->
+        <a class="navbar-brand animated-brand fw-bold text-white me-auto me-lg-0" href="{{ path('app_home') }}" aria-label="Digital Galsen - Accueil" title="Digital Galsen">
+            <span class="brand-arrow" aria-hidden="true">&rsaquo;</span>
+            <span class="logo-ds" aria-hidden="true">DS</span>
         </a>
 
-        <!-- Bouton Burger Mobile -->
-        <button class="navbar-toggler border-white" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-            <span class="navbar-toggler-icon" style="background-image: url(&quot;data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2.5' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e&quot;);"></span>
+        <!-- Bouton Burger Mobile animé -->
+        <button class="navbar-toggler custom-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Ouvrir le menu de navigation">
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
+            <span class="toggler-bar"></span>
         </button>
 
         <!-- Menu pliable et liens -->
         <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
-            <ul class="navbar-nav align-items-lg-center gap-3 mt-3 mt-lg-0">
+            <ul class="navbar-nav align-items-lg-center gap-2 gap-lg-3 mt-2 mt-lg-0">
                 <li class="nav-item">
-                    <a class="nav-link active" aria-current="page" href="{{ path('app_home') }}">Accueil</a>
+                    <a class="nav-link custom-nav-link {{ currentRoute == 'app_home' ? 'active' : '' }}" {{ currentRoute == 'app_home' ? 'aria-current="page"' : '' }} href="{{ path('app_home') }}">
+                        Accueil
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('project_index') }}">Projets</a>
+                    <a class="nav-link custom-nav-link {{ currentRoute starts with 'project_' ? 'active' : '' }}" {{ currentRoute starts with 'project_' ? 'aria-current="page"' : '' }} href="{{ path('project_index') }}">
+                        Projets
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('app_expertises') }}">Expertises</a>
+                    <a class="nav-link custom-nav-link {{ currentRoute starts with 'app_expertise' ? 'active' : '' }}" {{ currentRoute starts with 'app_expertise' ? 'aria-current="page"' : '' }} href="{{ path('app_expertises') }}">
+                        Expertises
+                    </a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link" href="{{ path('app_veille') }}">Veille</a>
+                    <a class="nav-link custom-nav-link {{ currentRoute starts with 'app_veille' ? 'active' : '' }}" {{ currentRoute starts with 'app_veille' ? 'aria-current="page"' : '' }} href="{{ path('app_veille') }}">
+                        Veille
+                    </a>
                 </li>
 
                 <li class="nav-item ms-lg-2">
-                    <a class="btn btn-success fw-bold px-4 py-2 text-dark" href="{{ path('app_contact') }}" style="background-color: #00c853 !important;">
+                    <a class="btn btn-success animated-btn-contact fw-bold px-4 py-2 text-white" href="{{ path('app_contact') }}" style="background-color: #00c853 !important;">
                         Contact
                     </a>
                 </li>
@@ -37,16 +50,16 @@
                 {% if app.user %}
                     {# Utilisateur connecté #}
                     <li class="nav-item dropdown ms-lg-2">
-                        <a class="nav-link dropdown-toggle text-white fw-semibold" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <a class="nav-link dropdown-toggle text-white fw-semibold py-2" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                             <i class="bi bi-person-circle me-1"></i> Admin
                         </a>
-                        <ul class="dropdown-menu dropdown-menu-end shadow-sm" aria-labelledby="userDropdown">
+                        <ul class="dropdown-menu dropdown-menu-end animated-dropdown shadow-sm" aria-labelledby="userDropdown">
                             
                             {# Accès au Dashboard EasyAdmin si l'utilisateur est admin #}
                             {% if is_granted('ROLE_ADMIN') %}
                                 <li>
                                     <a class="dropdown-item d-flex align-items-center gap-2 fw-semibold text-primary" href="{{ path('admin') }}">
-                                        <i class="fas fa-tachometer-alt"></i> Administration
+                                        <i class="bi bi-speedometer2"></i> Administration
                                     </a>
                                 </li>
                                 <li><hr class="dropdown-divider"></li>
@@ -54,11 +67,7 @@
 
                             <li>
                                 <a class="dropdown-item text-danger d-flex align-items-center gap-2" href="{{ path('app_logout') }}">
-                                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-box-arrow-right" viewBox="0 0 16 16">
-                                        <path fill-rule="evenodd" d="M10 12.5a.5.5 0 0 1-.5.5h-8a.5.5 0 0 1-.5-.5v-9a.5.5 0 0 1 .5-.5h8a.5.5 0 0 1 .5.5v2a.5.5 0 0 0 1 0v-2A1.5 1.5 0 0 0 9.5 2h-8A1.5 1.5 0 0 0 0 3.5v9A1.5 1.5 0 0 0 1.5 14h8a1.5 1.5 0 0 0 1.5-1.5v-2a.5.5 0 0 0-1 0z"/>
-                                        <path fill-rule="evenodd" d="M15.854 8.354a.5.5 0 0 0 0-.708l-3-3a.5.5 0 0 0-.708.708L14.293 7.5H5.5a.5.5 0 0 0 0 1h8.793l-2.147 2.146a.5.5 0 0 0 .708.708z"/>
-                                    </svg>
-                                    Déconnexion
+                                    <i class="bi bi-box-arrow-right"></i> Déconnexion
                                 </a>
                             </li>
                         </ul>
@@ -66,7 +75,7 @@
                 {% else %}
                     {# Utilisateur non connecté #}
                     <li class="nav-item ms-lg-2">
-                        <a class="btn btn-outline-light px-3 py-2 fw-semibold" href="{{ path('app_login') }}">
+                        <a class="btn btn-outline-light animated-btn-login px-3 py-2 fw-semibold" href="{{ path('app_login') }}">
                             Connexion
                         </a>
                     </li>

@@ -1,31 +1,31 @@
 <footer class="footer text-white text-center py-5 mt-5" style="background-color: #002ba7 !important;">
-    <div class="container py-5">
-        <div class="row gy-5 mb-4">
+    <div class="container py-4">
+        <div class="row gy-4 mb-4">
             <!-- À propos -->
             <div class="col-md-4">
-                <h4 class="text-uppercase fw-bold mb-4">À propos</h4>
-                <p class="fs-5 text-white-50 px-3">
+                <h4 class="text-uppercase fw-bold mb-3">À propos</h4>
+                <p class="fs-6 text-white-50 px-md-3 mb-0">
                     Retrouvez ici mes projets, mes compétences et mes dernières réalisations.
                 </p>
             </div>
 
             <!-- Liens rapides adaptés -->
             <div class="col-md-4">
-                <h4 class="text-uppercase fw-bold mb-4">Liens rapides</h4>
-                <ul class="list-unstyled fs-5">
-                    <li class="mb-3">
+                <h4 class="text-uppercase fw-bold mb-3">Liens rapides</h4>
+                <ul class="list-unstyled fs-6 mb-0">
+                    <li class="mb-2">
                         <a href="{{ path('app_home') }}" class="text-white text-decoration-none hover-opacity">Accueil</a>
                     </li>
-                    <li class="mb-3">
+                    <li class="mb-2">
                         <a href="{{ path('app_home') }}#services" class="text-white text-decoration-none hover-opacity">Services &amp; Expertise</a>
                     </li>
-                    <li class="mb-3">
+                    <li class="mb-2">
                         <a href="{{ path('app_home') }}#projets" class="text-white text-decoration-none hover-opacity">Projets Récents</a>
                     </li>
-                    <li class="mb-3">
+                    <li class="mb-2">
                         <a href="{{ path('app_home') }}#veille-technologique" class="text-white text-decoration-none hover-opacity">Veille Technologique</a>
                     </li>
-                    <li class="mb-3">
+                    <li>
                         <a href="{{ path('app_contact') }}" class="text-white text-decoration-none hover-opacity">Contact</a>
                     </li>
                 </ul>
@@ -33,21 +33,25 @@
 
             <!-- Suivez-moi & Contact -->
             <div class="col-md-4">
-                <h4 class="text-uppercase fw-bold mb-4">Suivez-moi</h4>
-                <div class="d-flex justify-content-center gap-4 fs-3 mb-4">
+                <h4 class="text-uppercase fw-bold mb-3">Suivez-moi</h4>
+                <div class="d-flex justify-content-center gap-4 fs-4 mb-3">
                     <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none" title="GitHub"><i class="bi bi-github"></i></a>
                     <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none" title="LinkedIn"><i class="bi bi-linkedin"></i></a>
                     <a href="https://x.com" target="_blank" rel="noopener noreferrer" class="text-white text-decoration-none" title="Twitter / X"><i class="bi bi-twitter-x"></i></a>
                 </div>
-                <p class="fs-5 text-white-50 mb-0">Email : sanebabacar217@gmail.com</p>
+                <p class="fs-6 text-white-50 mb-0 text-break">Email : sanebabacar217@gmail.com</p>
             </div>
         </div>
 
-        <hr class="border-light my-5">
+        <hr class="border-light border-opacity-25 my-4">
 
         <div class="row">
             <div class="col-12">
-                <p class="fs-6 mb-0 text-white-50">&copy; {{ "now"|date("Y") }} BalamaNianthio. Tous droits réservés.</p>
+                <p class="fs-6 mb-0 text-white-50">
+                    &copy; {{ "now"|date("Y") }}
+                    <span class="fw-bold text-white" aria-label="Digital Galsen" title="Digital Galsen">DS</span>.
+                    Tous droits réservés.
+                </p>
             </div>
         </div>
     </div>

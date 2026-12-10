@@ -1,16 +1,27 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Accueil - BalamaNianthio | Développeur Web &amp; UI/UX Designer{% endblock %}
+{% block title %}Accueil - Digital Galsen | Développeur Web &amp; UI/UX Designer{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .font-rebona,
+        .font-rebona * {
+            font-family: 'Rebona', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
+    </style>
+{% endblock %}
 
 {% block body %}
-    <!-- Hero Section avec Carrousel d'Images intégré en bas -->
+<div class="font-rebona">
+    <!-- Hero Section -->
     <header class="hero text-white py-5 position-relative overflow-hidden" style="background-color: #002ba7 !important; min-height: 85vh; display: flex; align-items: center;">
         
         <div class="container py-4 position-relative" style="z-index: 2;">
-            <div class="row justify-content-center g-5">
+            <div class="row justify-content-center">
                 
-                <!-- Colonne Centrale / Haut : Titre & Accroche Premium -->
-                <div class="col-lg-10 text-center mb-4">
+                <!-- Colonne Centrale : Titre & Accroche Premium -->
+                <div class="col-lg-10 text-center">
                     <h1 class="fw-bold text-white mb-4 lh-sm hero-title-animated mx-auto" style="font-size: clamp(2.5rem, 4.5vw, 4rem) !important; font-weight: 800 !important; max-width: 900px;">
                         Votre vision, sculptée en code et en design.
                     </h1>
@@ -26,66 +37,6 @@
                         <a href="{{ path('app_contact') }}" class="btn btn-outline-light fw-semibold px-4 py-3 rounded-3">
                             Me contacter
                         </a>
-                    </div>
-                </div>
-
-                <!-- Colonne Bas : Carrousel d'Images Showcase positionné en dessous -->
-                <div class="col-lg-10">
-                    <div id="carouselHeroShowcase" class="carousel slide carousel-fade rounded-4 overflow-hidden shadow-lg border border-white border-opacity-10" data-bs-ride="carousel">
-                        {% if carouselProjects is defined and carouselProjects|length > 0 %}
-                            <div class="carousel-indicators" style="z-index: 10;">
-                                {% for project in carouselProjects %}
-                                    <button type="button" data-bs-target="#carouselHeroShowcase" data-bs-slide-to="{{ loop.index0 }}" {% if loop.first %}class="active" aria-current="true"{% endif %} aria-label="Slide {{ loop.index }}"></button>
-                                {% endfor %}
-                            </div>
-
-                            <div class="carousel-inner">
-                                {% for project in carouselProjects %}
-                                    <div class="carousel-item {% if loop.first %}active{% endif %}">
-                                        <div class="w-100 bg-black position-relative" style="height: 420px;">
-                                            {% if project.coverImage %}
-                                                <img src="{{ asset('uploads/covers/' ~ project.coverImage) }}" class="w-100 h-100 object-fit-cover" alt="{{ project.title }}">
-                                            {% else %}
-                                                <img src="{{ asset('images/default-project.jpg') }}" class="w-100 h-100 object-fit-cover" alt="{{ project.title }}">
-                                            {% endif %}
-                                        </div>
-                                        
-                                        <div class="carousel-caption d-none d-md-block bg-dark bg-opacity-75 rounded-3 p-3 shadow border border-secondary border-opacity-25" style="bottom: 2rem; left: 8%; right: 8%; z-index: 5;">
-                                            <h3 class="h5 fw-bold text-white mb-1">
-                                                {{ project.title }}
-                                            </h3>
-                                            <p class="text-light mb-2 text-truncate" style="font-size: 0.85rem;">
-                                                {{ project.technologies }}
-                                            </p>
-                                            <a href="{{ path('project_show', {id: project.id}) }}" class="btn btn-outline-light btn-sm rounded-3 px-3 py-1 fw-semibold shadow-sm">
-                                                Découvrir le projet <i class="bi bi-arrow-right ms-1"></i>
-                                            </a>
-                                        </div>
-                                    </div>
-                                {% endfor %}
-                            </div>
-
-                            {% if carouselProjects|length > 1 %}
-                                <button class="carousel-control-prev" type="button" data-bs-target="#carouselHeroShowcase" data-bs-slide="prev" style="z-index: 10;">
-                                    <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Précédent</span>
-                                </button>
-                                <button class="carousel-control-next" type="button" data-bs-target="#carouselHeroShowcase" data-bs-slide="next" style="z-index: 10;">
-                                    <span class="carousel-control-next-icon" aria-hidden="true"></span>
-                                    <span class="visually-hidden">Suivant</span>
-                                </button>
-                            {% endif %}
-                        {% else %}
-                            <div class="carousel-inner">
-                                <div class="carousel-item active">
-                                    <div class="w-100 bg-white bg-opacity-10 d-flex flex-column align-items-center justify-content-center text-white p-5 rounded-4" style="height: 420px;">
-                                        <i class="bi bi-images display-3 text-white opacity-50 mb-3"></i>
-                                        <h3 class="h5 fw-bold mb-1">Aucun projet en avant-première</h3>
-                                        <p class="text-white-50 small mb-0 text-center">Ajoutez des visuels de projets dans votre espace administration.</p>
-                                    </div>
-                                </div>
-                            </div>
-                        {% endif %}
                     </div>
                 </div>
 
@@ -267,4 +218,5 @@
             </div>
         </div>
     </section>
+</div>
 {% endblock %}
