@@ -4,10 +4,22 @@
 
 {% block stylesheets %}
     {{ parent() }}
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@700&display=swap" rel="stylesheet">
     <style>
         .font-rebona,
         .font-rebona * {
             font-family: 'Rebona', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+        }
+
+        .hero-display-maru {
+            font-family: 'Anton', 'Oswald', 'Rebona', Impact, sans-serif !important;
+            font-size: clamp(3.2rem, 8.2vw, 6.5rem) !important;
+            font-weight: 900 !important;
+            line-height: 0.94 !important;
+            letter-spacing: -0.015em !important;
+            max-width: 1060px;
         }
     </style>
 {% endblock %}
@@ -21,13 +33,13 @@
             <div class="row justify-content-center">
                 
                 <!-- Colonne Centrale : Titre & Accroche Premium -->
-                <div class="col-lg-10 text-center">
-                    <h1 class="fw-bold text-white mb-4 lh-sm hero-title-animated mx-auto" style="font-size: clamp(2.5rem, 4.5vw, 4rem) !important; font-weight: 800 !important; max-width: 900px;">
+                <div class="col-lg-11 text-center">
+                    <h1 class="text-white mb-4 hero-title-animated hero-display-maru mx-auto">
                         Votre vision, sculptée en code et en design.
                     </h1>
 
                     <p class="text-white-50 mb-4 lh-base hero-subtitle-animated mx-auto" style="font-size: clamp(1.1rem, 1.8vw, 1.35rem) !important; max-width: 750px;">
-                        De l'expérience visuelle immersive au développement back-end haute performance (Symfony, PHP), je transforme vos concepts en plateformes uniques qui marquent les esprits.
+                        De l'expérience visuelle immersive au développement back-end haute performance Symfony et PHP, je transforme vos concepts en plateformes uniques qui marquent les esprits.
                     </p>
 
                     <div class="d-flex flex-wrap justify-content-center gap-3">
