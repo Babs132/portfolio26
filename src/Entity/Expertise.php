@@ -35,6 +35,12 @@ class Expertise
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $image = null;
 
+    #[ORM\Column(length: 255, nullable: true)]
+    private ?string $linkUrl = null;
+
+    #[ORM\Column(length: 120, nullable: true)]
+    private ?string $linkLabel = null;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -114,6 +120,28 @@ class Expertise
     public function setImage(?string $image): static
     {
         $this->image = $image;
+        return $this;
+    }
+
+    public function getLinkUrl(): ?string
+    {
+        return $this->linkUrl;
+    }
+
+    public function setLinkUrl(?string $linkUrl): static
+    {
+        $this->linkUrl = $linkUrl;
+        return $this;
+    }
+
+    public function getLinkLabel(): ?string
+    {
+        return $this->linkLabel;
+    }
+
+    public function setLinkLabel(?string $linkLabel): static
+    {
+        $this->linkLabel = $linkLabel;
         return $this;
     }
 }
