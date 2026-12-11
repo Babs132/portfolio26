@@ -20,7 +20,7 @@ class ProjectController extends AbstractController
         ]);
     }
 
-    #[Route('/projet/{id}', name: 'project_show', requirements: ['id' => '\d+'])]
+    #[Route('/projet/{slug}', name: 'project_show', requirements: ['slug' => '[a-z0-9-]+'])]
     public function show(Project $project): Response
     {
         return $this->render('project/show.html.twig', [
