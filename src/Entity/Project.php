@@ -96,7 +96,6 @@ class Project
     {
         $this->title = $title;
 
-        // Met à jour automatiquement le slug quand le titre change
         if ($title) {
             $slugger = new AsciiSlugger('fr');
             $this->slug = strtolower($slugger->slug($title)->toString());
@@ -113,6 +112,7 @@ class Project
     public function setSlug(?string $slug): static
     {
         $this->slug = $slug;
+
         return $this;
     }
 
@@ -124,6 +124,7 @@ class Project
     public function setDescription(?string $description): static
     {
         $this->description = $description;
+
         return $this;
     }
 
@@ -135,6 +136,7 @@ class Project
     public function setTechnologies(?string $technologies): static
     {
         $this->technologies = $technologies;
+
         return $this;
     }
 
@@ -146,6 +148,7 @@ class Project
     public function setCoverImage(?string $coverImage): static
     {
         $this->coverImage = $coverImage;
+
         return $this;
     }
 
@@ -157,6 +160,7 @@ class Project
     public function setProjectUrl(?string $projectUrl): static
     {
         $this->projectUrl = $projectUrl;
+
         return $this;
     }
 
@@ -174,6 +178,7 @@ class Project
             $this->medias->add($media);
             $media->setProject($this);
         }
+
         return $this;
     }
 
@@ -184,6 +189,7 @@ class Project
                 $media->setProject(null);
             }
         }
+
         return $this;
     }
 
@@ -195,6 +201,7 @@ class Project
     public function setVideoName(?string $videoName): static
     {
         $this->videoName = $videoName;
+
         return $this;
     }
 
@@ -220,6 +227,7 @@ class Project
     public function setUpdatedAt(?\DateTimeInterface $updatedAt): static
     {
         $this->updatedAt = $updatedAt;
+
         return $this;
     }
 }
