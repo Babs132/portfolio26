@@ -7,11 +7,15 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\DBAL\Types\Types;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Bridge\Doctrine\Validator\Constraints\UniqueEntity;
 use Symfony\Component\HttpFoundation\File\File;
+use Symfony\Component\String\Slugger\AsciiSlugger;
 use Symfony\Component\Validator\Constraints as Assert;
 use Vich\UploaderBundle\Mapping\Annotation as Vich;
 
 #[ORM\Entity(repositoryClass: ProjectRepository::class)]
+#[ORM\HasLifecycleCallbacks]
+#[UniqueEntity(fields: ['slug'], message: 'Ce slug est déjà utilisé par un autre projet.')]
 #[Vich\Uploadable]
 class Project
 {
@@ -27,6 +31,9 @@ class Project
         maxMessage: 'Le titre ne peut pas dépasser {{ limit }} caractères.'
     )]
     private ?string $title = null;
+
+    #[ORM\Column(length: 255, unique: true)]
+    private ?string $slug = null;
 
     #[ORM\Column(type: Types::TEXT)]
     #[Assert\NotBlank(message: 'La description du projet est obligatoire.')]
@@ -65,6 +72,16 @@ class Project
         $this->medias = new ArrayCollection();
     }
 
+    #[ORM\PrePersist]
+    #[ORM\PreUpdate]
+    public function computeSlug(): void
+    {
+        if ($this->title && !$this->slug) {
+            $slugger = new AsciiSlugger('fr');
+            $this->slug = strtolower($slugger->slug($this->title)->toString());
+        }
+    }
+
     public function getId(): ?int
     {
         return $this->id;
@@ -78,6 +95,24 @@ class Project
     public function setTitle(?string $title): static
     {
         $this->title = $title;
+
+        // Met à jour automatiquement le slug quand le titre change
+        if ($title) {
+            $slugger = new AsciiSlugger('fr');
+            $this->slug = strtolower($slugger->slug($title)->toString());
+        }
+
+        return $this;
+    }
+
+    public function getSlug(): ?string
+    {
+        return $this->slug;
+    }
+
+    public function setSlug(?string $slug): static
+    {
+        $this->slug = $slug;
         return $this;
     }
 
@@ -173,7 +208,6 @@ class Project
         $this->videoFile = $videoFile;
 
         if (null !== $videoFile) {
-            // Force Doctrine à détecter un changement pour déclencher la mise à jour et l'upload
             $this->updatedAt = new \DateTimeImmutable();
         }
     }
